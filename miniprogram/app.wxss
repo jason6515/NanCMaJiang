@@ -1,0 +1,360 @@
+/**
+ * 全局基座：纯白 + 暖金。
+ * 层次靠「白卡片 + 极淡描边 + 轻投影」区分，不用深色块堆叠。
+ */
+page {
+  --bg: #FFFFFF;
+  --grouped: #F7F7F5;
+  --panel: #FFFFFF;
+  --panel-2: #FFFFFF;
+  --fill: rgba(23, 22, 20, 0.05);
+
+  --line: rgba(23, 22, 20, 0.08);
+  --line-2: rgba(23, 22, 20, 0.14);
+
+  /* 文字三级：正文近黑，次要压到 4.5:1 以上，小字不发灰 */
+  --text: #171614;
+  --sub: #57544C;
+  --dim: #8B877E;
+
+  /* 白底上的金要压深，否则细字看不清 */
+  --brass: #8A6A28;
+  --brass-2: #6E4F16;
+  --brass-bg: rgba(138, 106, 40, 0.10);
+  --brass-grad: linear-gradient(180deg, #EBCE96 0%, #C89A54 100%);
+
+  --win: #C8402D;
+  --lose: #17835C;
+
+  --shadow: 0 2rpx 10rpx rgba(23, 22, 20, 0.05);
+  --shadow-lg: 0 24rpx 70rpx rgba(23, 22, 20, 0.18);
+
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 30rpx;
+  line-height: 1.55;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+
+button::after { border: none; }
+
+/* ---------------- 版式 ---------------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40rpx 32rpx calc(56rpx + env(safe-area-inset-bottom));
+}
+
+/**
+ * 固定头部 + 列表内滚（首页「进行中」、历史「牌桌列表」）
+ * 整屏锁成满高 flex 列：头部长多大只占多大，剩下的全给 scroll-view，
+ * 页面本身不再上下滚。头部的 padding 放在 .fix 上，滚动区只做横向留白。
+ */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.screen-tab {
+  padding-bottom: calc(104rpx + env(safe-area-inset-bottom));
+}
+.fix {
+  flex: none;
+  padding: 40rpx 32rpx 0;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+}
+.scroll-in {
+  padding: 0 32rpx 40rpx;
+}
+
+/* ---------------- 自定义导航 ---------------- */
+.tnav {
+  position: relative;
+  z-index: 5;
+}
+.tnav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32rpx;
+}
+.tnav-t {
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--text);
+}
+
+.h1 {
+  font-size: 66rpx;
+  font-weight: 700;
+  letter-spacing: -1.5rpx;
+  line-height: 1.12;
+  color: var(--text);
+}
+.head-sub {
+  font-size: 27rpx;
+  color: var(--sub);
+  margin-top: 12rpx;
+  letter-spacing: 0;
+}
+.head { margin-bottom: 8rpx; }
+
+.kicker {
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--brass);
+}
+
+.lead {
+  font-size: 28rpx;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+.section { margin-top: 52rpx; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  padding: 0 8rpx;
+}
+/* 分组头比正文小一档但加粗，颜色取次要白，避免低亮度屏上糊成一片 */
+.section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--sub);
+}
+.section-more {
+  font-size: 26rpx;
+  color: var(--brass);
+}
+
+/* ---------------- 分组卡片 ---------------- */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1rpx solid var(--line);
+  border-radius: 26rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.panel.line { border: 1rpx solid var(--line); }
+.panel-pad { padding: 28rpx 30rpx; }
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 30rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.panel-row:last-child { border-bottom: none; }
+.pr-label { font-size: 30rpx; color: var(--text); }
+.pr-value {
+  font-size: 28rpx;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+}
+.pr-arrow { margin-left: 10rpx; color: var(--dim); font-size: 32rpx; }
+.pr-text {
+  max-width: 392rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* ---------------- 数字 ---------------- */
+.num {
+  font-family: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.pos { color: var(--win); }
+.neg { color: var(--lose); }
+.sub { color: var(--sub); }
+.dim { color: var(--dim); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* ---------------- 选项 chip ---------------- */
+.chip {
+  padding: 18rpx 24rpx;
+  border-radius: 16rpx;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 27rpx;
+  line-height: 1.2;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.chip.on {
+  background: var(--brass-bg);
+  color: var(--brass-2);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2rpx rgba(160, 123, 50, 0.45);
+}
+.chip.disabled { opacity: 0.35; }
+
+/* ---------------- 空态 ---------------- */
+.empty {
+  padding: 88rpx 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 28rpx;
+}
+
+/* ---------------- 状态标签 ---------------- */
+.tag {
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.tag.live { color: var(--brass-2); background: var(--brass-bg); }
+.tag.end { color: var(--sub); background: var(--fill); }
+
+/* ---------------- 遮罩与弹窗 ---------------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(23, 22, 20, 0.42);
+  z-index: 30;
+}
+.dialog {
+  position: fixed;
+  left: 44rpx; right: 44rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 31;
+  background: var(--panel-2);
+  border: 1rpx solid var(--line-2);
+  border-radius: 32rpx;
+  padding: 46rpx 36rpx 32rpx;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-lg);
+}
+.dlg-title {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+.dlg-sub {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--dim);
+  margin-top: 10rpx;
+}
+.dlg-code {
+  text-align: center;
+  font-size: 68rpx;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 10rpx;
+  line-height: 1.3;
+  margin-top: 10rpx;
+}
+.dlg-body { font-size: 28rpx; color: var(--sub); line-height: 1.75; margin-top: 18rpx; }
+.dlg-body.dim { color: var(--dim); font-size: 26rpx; }
+.dlg-hint { text-align: center; font-size: 25rpx; color: var(--dim); margin-top: 20rpx; line-height: 1.65; }
+.dlg-actions { display: flex; margin-top: 38rpx; }
+.dlg-actions.col { flex-direction: column; }
+.dlg-btn {
+  flex: 1;
+  height: 96rpx;
+  line-height: 94rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  color: var(--text);
+  font-size: 29rpx;
+  font-weight: 600;
+  background: var(--fill);
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dlg-btn:active { transform: scale(0.97); opacity: 0.85; }
+.dlg-actions .dlg-btn + .dlg-btn { margin-left: 16rpx; }
+.dlg-actions.col .dlg-btn + .dlg-btn { margin-left: 0; margin-top: 16rpx; }
+.dlg-btn.primary {
+  background: var(--brass-grad);
+  color: #241B0A;
+  box-shadow: 0 8rpx 22rpx rgba(160, 123, 50, 0.22);
+}
+.dlg-btn.danger { background: rgba(200, 64, 45, 0.09); color: var(--win); }
+.dlg-btn.ghost { background: var(--fill); color: var(--sub); }
+.dlg-cancel {
+  margin-top: 26rpx; text-align: center; font-size: 26rpx;
+  color: var(--dim); padding: 10rpx 0;
+}
+
+.footnote { font-size: 24rpx; line-height: 1.8; color: var(--dim); padding: 0 8rpx; }
+
+/* 房号二维码：首页邀请弹窗与房间页共用，尺寸由页面覆盖 */
+.qr-box {
+  width: 380rpx;
+  height: 380rpx;
+  margin: 24rpx auto 0;
+  padding: 16rpx;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1rpx solid rgba(23, 22, 20, 0.08);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img { width: 348rpx; height: 348rpx; }
+
+/* 加载 / 失败态：白底上放深色字，扫码区尺寸不塌 */
+.qr-tip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20rpx;
+}
+
+.qr-tip-t {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2B2A27;
+}
+
+.qr-tip-b {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  line-height: 1.5;
+  color: #8A877E;
+  text-align: center;
+}

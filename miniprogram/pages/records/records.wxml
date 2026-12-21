@@ -1,0 +1,62 @@
+<view class="page">
+
+  <view class="head">
+    <view class="rec-top">
+      <text class="kicker">房间 {{code}}</text>
+      <text class="tag {{status === 'ended' ? 'end' : 'live'}}">{{status === 'ended' ? '已结束' : '进行中'}}</text>
+    </view>
+    <view class="totals">
+      <view class="t-cell" wx:for="{{totals}}" wx:key="key">
+        <text class="t-nick">{{item.nick}}</text>
+        <text class="t-val num {{item.cls}}">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">{{list.length}} 条记录</text>
+    <text class="section-more" wx:if="{{canUndo}}" bindtap="onUndo">撤销上一局</text>
+  </view>
+
+  <view class="panel" wx:if="{{list.length}}">
+    <view
+      class="mv {{item.undone ? 'undone' : ''}} {{item.undo ? 'is-undo' : ''}}"
+      wx:for="{{list}}"
+      wx:key="id"
+    >
+      <view class="mv-head">
+        <text class="mv-title">{{item.title}}</text>
+        <text class="mv-sub" wx:if="{{item.sub}}">{{item.sub}}</text>
+      </view>
+      <view class="mv-cells">
+        <view class="mv-cell" wx:for="{{item.items}}" wx:for-item="c" wx:key="key">
+          <text class="mv-nick">{{c.nick}}</text>
+          <text class="mv-val num {{c.cls}}">{{c.text}}</text>
+        </view>
+      </view>
+      <view class="mv-foot" wx:if="{{!item.undo}}">
+        <text class="mv-op">{{item.operator ? item.operator + ' 记录 · ' + item.time : item.time}}</text>
+        <text class="mv-flag" wx:if="{{item.undone}}">已撤销</text>
+      </view>
+      <view class="mv-more" wx:if="{{item.detail}}">胡牌 · {{item.detail}}</view>
+      <view class="mv-more" wx:if="{{item.jingDetail}}">精分 · {{item.jingDetail}}</view>
+      <view class="mv-more" wx:if="{{item.gangDetail}}">杠分 · {{item.gangDetail}}</view>
+      <view class="mv-more" wx:if="{{!item.jingDetail && item.bonus}}">{{item.bonus}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{loadFail}}">
+    <text class="empty-t">没加载出来</text>
+    <text class="empty-b">{{loadErr || '网络不稳，稍后再试'}}</text>
+    <view class="empty-btn" bindtap="onRetry">重试</view>
+  </view>
+
+  <view class="empty" wx:elif="{{loaded}}">还没有记录</view>
+
+  <view class="more" wx:if="{{hasMore}}">{{loadingMore ? '加载中…' : '上滑加载更多'}}</view>
+
+  <view class="foot">
+    <view class="foot-btn" bindtap="onEnter">{{status === 'ended' ? '回到房间' : '回到记分台'}}</view>
+  </view>
+
+</view>

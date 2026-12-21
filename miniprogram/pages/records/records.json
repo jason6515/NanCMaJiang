@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "房间流水",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

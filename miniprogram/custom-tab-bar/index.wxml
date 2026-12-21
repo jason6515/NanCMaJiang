@@ -1,0 +1,6 @@
+<view class="tb">
+  <view class="tb-item {{selected === index ? 'on' : ''}}" wx:for="{{list}}" wx:for-item="item" wx:for-index="index" wx:key="path" data-index="{{index}}" bindtap="onTap" hover-class="tb-hover">
+    <text class="tb-t">{{item.text}}</text>
+    <view class="tb-dot"></view>
+  </view>
+</view>

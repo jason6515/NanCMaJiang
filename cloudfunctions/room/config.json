@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "openapi": [
+      "wxacode.getUnlimited",
+      "security.msgSecCheck"
+    ]
+  },
+  "triggers": [
+    {
+      "name": "keepalive",
+      "type": "timer",
+      "config": "0 */5 * * * * *"
+    },
+    {
+      "name": "sweep",
+      "type": "timer",
+      "config": "0 5 * * * * *"
+    }
+  ]
+}

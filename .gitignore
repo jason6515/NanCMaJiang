@@ -1,0 +1,6 @@
+.workbuddy/
+.wbapp_*.genie
+*.png
+node_modules/
+.DS_Store
+*.miora

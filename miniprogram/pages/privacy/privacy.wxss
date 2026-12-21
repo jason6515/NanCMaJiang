@@ -1,0 +1,22 @@
+.head {
+  padding: 40rpx 4rpx 36rpx;
+}
+
+.sec {
+  margin-bottom: 36rpx;
+}
+
+.sec-t {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 1rpx;
+  margin-bottom: 14rpx;
+}
+
+.sec-b {
+  font-size: 28rpx;
+  color: var(--sub);
+  line-height: 1.88;
+  margin-bottom: 10rpx;
+}

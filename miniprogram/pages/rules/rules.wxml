@@ -1,0 +1,84 @@
+<view class="page">
+
+  <view class="head">
+    <view class="h1">胡牌 · 精分</view>
+    <view class="lead">两笔账各算各的，互不乘倍数，四人合计恒为 0。单位统一是「子」。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">胡牌（没胡的人付给胡家）</text></view>
+    <view class="panel panel-pad">
+      <view class="formula num">P = 底子 × 倍率 + 附加 {{bonus}}</view>
+      <view class="lead mt">倍率逐项相乘。自摸三家都付；点炮只由表里指定的人付：庄胡只点炮者付，闲胡庄点炮只庄付，闲胡闲点炮则庄、点炮者、另一闲三家分摊。</view>
+      <view class="lead mt">附加 {{bonus}}：自摸类三家各加，点炮只加在点炮者那一份。</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">牌型底子</text></view>
+    <view class="panel">
+      <view class="tr" wx:for="{{patterns}}" wx:key="index">
+        <text class="td-k">{{item[0]}}</text>
+        <text class="td-n num">{{item[1]}}</text>
+        <text class="td-d">{{item[2]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">胡牌倍率</text></view>
+    <view class="panel">
+      <view class="tr" wx:for="{{mults}}" wx:key="index">
+        <text class="td-k">{{item[0]}}</text>
+        <text class="td-n num">{{item[1]}}</text>
+        <text class="td-d">{{item[2]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">每个位置的进账 / 支出（平胡底 1 子）</text></view>
+    <view class="pos-card" wx:for="{{posCases}}" wx:key="label">
+      <view class="pos-head">
+        <text class="pos-title">{{item.label}}</text>
+        <text class="pos-total num">胡家进 {{item.total}}</text>
+      </view>
+      <view class="pos-grid">
+        <view class="pos-cell {{c.win ? 'on' : ''}}" wx:for="{{item.cells}}" wx:for-item="c" wx:key="seat">
+          <text class="pos-seat">{{c.seatName}}</text>
+          <view class="pos-io num">
+            <text class="p-in">{{c.receive}}</text>
+            <text class="p-slash">/</text>
+            <text class="p-out">{{c.pay}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="lead mt">左边是进账（+），右边是支出（−）。庄在座时庄家那份一律 ×2；点炮只由表里指定的付款人付，不是三家都付。换牌型时按底子等倍放大：小七对 / 十三烂 ×2，大七对 / 七星十三烂 ×4；精钓、德国、德中德另加 {{bonus}}。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">精分（只算精，四人相互抵扣）</text></view>
+    <view class="panel">
+      <view class="tr" wx:for="{{jing}}" wx:key="index">
+        <text class="td-k">{{item[0]}}</text>
+        <text class="td-n num">{{item[1]}}</text>
+        <text class="td-d">{{item[2]}}</text>
+      </view>
+    </view>
+    <view class="lead mt">精分只看精，和胡牌分互不相干。各家直接把精分得分填进去（引擎不乘任何倍率），这个数 v 就是其余三家各要付给他的子数：<text class="num">进项 = v × 3</text>，<text class="num">支出 = 另外三家 v 之和</text>，<text class="num">净 = 进 − 出</text>。</view>
+    <view class="lead mt">要自己数精也行：正精按 2 子、副精按 1 子；不区分正副精时每颗都按 1 子，折好总数填进「精分」。</view>
+    <view class="lead mt">例：1 号 10、2 号 20、3 号 15、4 号 35 → 1 号 +30/−70 净 −40，2 号 +60/−60 净 0，3 号 +45/−65 净 −20，4 号 +105/−45 净 +60，四人净额相加为 0。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">算例</text></view>
+    <view class="panel panel-pad" wx:for="{{samples}}" wx:key="title">
+      <view class="sample-t">{{item.title}}</view>
+      <view class="lead mt">{{item.body}}</view>
+    </view>
+  </view>
+
+  <view class="footnote end">不同牌桌习惯不同，房规里每一项都能单独调。</view>
+
+</view>

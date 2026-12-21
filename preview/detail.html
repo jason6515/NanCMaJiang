@@ -1,0 +1,815 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/**
+ * 全局基座：纯白 + 暖金。
+ * 层次靠「白卡片 + 极淡描边 + 轻投影」区分，不用深色块堆叠。
+ */
+.frame {
+  --bg: #FFFFFF;
+  --bg-2: #FFFFFF;
+  --grouped: #F7F7F5;
+  --panel: #FFFFFF;
+  --panel-2: #FFFFFF;
+  --fill: rgba(23, 22, 20, 0.05);
+  --fill-2: rgba(23, 22, 20, 0.09);
+
+  --line: rgba(23, 22, 20, 0.08);
+  --line-2: rgba(23, 22, 20, 0.14);
+
+  /* 文字三级：正文近黑，次要压到 4.5:1 以上，小字不发灰 */
+  --text: #171614;
+  --sub: #57544C;
+  --dim: #8B877E;
+
+  /* 白底上的金要压深，否则细字看不清 */
+  --brass: #8A6A28;
+  --brass-2: #6E4F16;
+  --brass-bg: rgba(138, 106, 40, 0.10);
+  --brass-grad: linear-gradient(180deg, #EBCE96 0%, #C89A54 100%);
+
+  --win: #C8402D;
+  --lose: #17835C;
+
+  --shadow: 0 1px 5px rgba(23, 22, 20, 0.05);
+  --shadow-lg: 0 12px 35px rgba(23, 22, 20, 0.18);
+
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+
+button::after { border: none; }
+
+/* ---------------- 版式 ---------------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+}
+.page-tab {
+  padding-bottom: calc(75px + env(safe-area-inset-bottom));
+}
+
+/* ---------------- 自定义导航 ---------------- */
+.tnav {
+  position: relative;
+  z-index: 5;
+}
+.tnav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+.tnav-t {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+.tnav-sub {
+  margin-left: 7px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.h1 {
+  font-size: 33px;
+  font-weight: 700;
+  letter-spacing: -0.75px;
+  line-height: 1.12;
+  color: var(--text);
+}
+.head-sub {
+  font-size: 13.5px;
+  color: var(--sub);
+  margin-top: 6px;
+  letter-spacing: 0;
+}
+.head { margin-bottom: 4px; }
+
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--brass);
+}
+
+.lead {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+.section { margin-top: 26px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding: 0 4px;
+}
+/* 分组头比正文小一档但加粗，颜色取次要白，避免低亮度屏上糊成一片 */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--sub);
+}
+.section-more {
+  font-size: 13px;
+  color: var(--brass);
+}
+
+/* ---------------- 分组卡片 ---------------- */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 0.5px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.panel.line { border: 0.5px solid var(--line); }
+.panel-pad { padding: 14px 15px; }
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 15px;
+  border-bottom: 0.5px solid var(--line);
+}
+.panel-row:last-child { border-bottom: none; }
+.pr-label { font-size: 15px; color: var(--text); }
+.pr-value {
+  font-size: 14px;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+}
+.pr-arrow { margin-left: 5px; color: var(--dim); font-size: 16px; }
+.pr-text {
+  max-width: 196px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* ---------------- 数字 ---------------- */
+.num {
+  font-family: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.pos { color: var(--win); }
+.neg { color: var(--lose); }
+.sub { color: var(--sub); }
+.dim { color: var(--dim); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* ---------------- 选项 chip ---------------- */
+.chip {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 13.5px;
+  line-height: 1.2;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.chip.on {
+  background: var(--brass-bg);
+  color: var(--brass-2);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(160, 123, 50, 0.45);
+}
+.chip.disabled { opacity: 0.35; }
+.chips { display: flex; flex-wrap: wrap; margin: -3px; }
+.chips .chip { margin: 3px; }
+
+/* ---------------- 空态 ---------------- */
+.empty {
+  padding: 44px 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+/* ---------------- 状态标签 ---------------- */
+.tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2.5px 7px;
+  border-radius: 499.5px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.tag.live { color: var(--brass-2); background: var(--brass-bg); }
+.tag.end { color: var(--sub); background: var(--fill); }
+
+/* ---------------- 遮罩与弹窗 ---------------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(23, 22, 20, 0.42);
+  z-index: 30;
+}
+.dialog {
+  position: fixed;
+  left: 22px; right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 31;
+  background: var(--panel-2);
+  border: 0.5px solid var(--line-2);
+  border-radius: 16px;
+  padding: 23px 18px 16px;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-lg);
+}
+.dlg-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dlg-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 5px;
+}
+.dlg-code {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 5px;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.dlg-body { font-size: 14px; color: var(--sub); line-height: 1.75; margin-top: 9px; }
+.dlg-body.dim { color: var(--dim); font-size: 13px; }
+.dlg-hint { text-align: center; font-size: 12.5px; color: var(--dim); margin-top: 10px; line-height: 1.65; }
+.dlg-actions { display: flex; margin-top: 19px; }
+.dlg-actions.col { flex-direction: column; }
+.dlg-btn {
+  flex: 1;
+  height: 48px;
+  line-height: 47px;
+  text-align: center;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+  background: var(--fill);
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dlg-btn:active { transform: scale(0.97); opacity: 0.85; }
+.dlg-actions .dlg-btn + .dlg-btn { margin-left: 8px; }
+.dlg-actions.col .dlg-btn + .dlg-btn { margin-left: 0; margin-top: 8px; }
+.dlg-btn.primary {
+  background: var(--brass-grad);
+  color: #241B0A;
+  box-shadow: 0 4px 11px rgba(160, 123, 50, 0.22);
+}
+.dlg-btn.danger { background: rgba(200, 64, 45, 0.09); color: var(--win); }
+.dlg-btn.ghost { background: var(--fill); color: var(--sub); }
+.dlg-cancel {
+  margin-top: 13px; text-align: center; font-size: 13px;
+  color: var(--dim); padding: 5px 0;
+}
+
+.footnote { font-size: 12px; line-height: 1.8; color: var(--dim); padding: 0 4px; }
+
+/* 房号二维码：首页邀请弹窗与房间页共用，尺寸由页面覆盖 */
+.qr-box {
+  width: 190px;
+  height: 190px;
+  margin: 12px auto 0;
+  padding: 8px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 0.5px solid rgba(23, 22, 20, 0.08);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img { width: 174px; height: 174px; }
+
+/* 加载 / 失败态：白底上放深色字，扫码区尺寸不塌 */
+.qr-tip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.qr-tip-t {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2B2A27;
+}
+
+.qr-tip-b {
+  margin-top: 5px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8A877E;
+  text-align: center;
+}
+
+/**
+ * 算分单样式：结构见 templates/calc-sheet.wxml，逻辑见 utils/calcMixin.js。
+ */
+
+/* ---------------- 单子骨架（iOS 分组卡片） ---------------- */
+.sheet {
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+  border: 0.5px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.sheet-readonly {
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.srow {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.sheet .srow:last-child {
+  border-bottom: none;
+}
+
+.slabel {
+  width: 52px;
+  flex-shrink: 0;
+  padding-left: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: 1px;
+}
+
+.scells {
+  flex: 1;
+  display: flex;
+  padding-right: 4px;
+}
+
+.scell {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1px;
+  box-sizing: border-box;
+}
+
+.scell + .scell {
+  border-left: 0.5px solid rgba(23, 22, 20, 0.06);
+}
+
+.scell.tappable:active {
+  background: var(--fill);
+}
+
+/* ---------------- 精分：格子里直接输 ---------------- */
+.jcell {
+  padding: 0 3px;
+}
+
+.jinput {
+  display: block;
+  width: 100%;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 5px;
+  /* 极淡的底：让人一眼看出这一行是可以直接输入的，而不是只读数字 */
+  background: rgba(23, 22, 20, 0.035);
+}
+
+/* ---------------- 玩家 ---------------- */
+.pnick {
+  font-size: 13.5px;
+  color: var(--text);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.ptags {
+  height: 15px;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.ptag {
+  font-size: 11px;
+  line-height: 13px;
+  padding: 0 4.5px;
+  border-radius: 499.5px;
+  background: var(--brass);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ptag.ghost {
+  background: transparent;
+  color: var(--brass);
+  border: 0.5px solid rgba(138, 106, 40, 0.42);
+}
+
+.ptag.soft {
+  background: transparent;
+  color: var(--dim);
+  border: 0.5px solid var(--line-2);
+  margin-left: 3px;
+}
+
+.scell.is-empty .pempty {
+  font-size: 16px;
+  color: var(--dim);
+  line-height: 1.1;
+}
+
+.scell.is-empty .pempty-t {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------- 数值 ---------------- */
+.sv {
+  font-size: 15.5px;
+  color: var(--text);
+  font-weight: 500;}
+
+.sv.brass {
+  color: var(--brass-2);
+}
+
+.sv.faint {
+  color: rgba(23, 22, 20, 0.22);
+}
+
+/* ---------------- 选项 ---------------- */
+.crow {
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.crow .slabel {
+  padding-top: 10px;
+}
+
+.cchips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -2.5px;
+  padding-right: 3.5px;
+}
+
+.cchips .chip {
+  flex: 0 0 calc(33.333% - 5px);
+  width: calc(33.333% - 5px);
+  height: 36px;
+  margin: 2.5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  padding: 0 2px;
+  line-height: 1.2;
+}
+
+/* 胡牌就四项（自摸 / 点炮 / 杠开 / 流局），铺满一排不落单 */
+.cchips.grid4 .chip {
+  flex: 0 0 calc(25% - 5px);
+  width: calc(25% - 5px);
+}
+
+/* 牌型五项（含「七星十三烂」五字）：按字数分配宽度，一行排完不分家。
+   字号与胡牌 / 叠加两行保持一致，宽度靠 flex-grow 摊平，最长那项也不会换行。 */
+.cchips.grid5 .chip {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 0 1px;
+  white-space: nowrap;
+}
+
+/* ---------------- 胡家 / 点炮 ---------------- */
+.pick {
+  height: 39px;
+  margin: 6px 1.5px;
+  border-radius: 7px;
+  background: var(--fill);
+  transition: background 0.12s ease;
+}
+
+.pick .pick-t {
+  font-size: 12.5px;
+  color: var(--dim);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pick.on {
+  background: var(--brass-bg);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+.pick.on .pick-t {
+  color: var(--brass-2);
+}
+
+/* 空位不能当庄：灰掉且不响应 */
+.pick.is-empty {
+  opacity: 0.45;
+}
+
+/* ---------------- 明细 ---------------- */
+.detail {
+  margin-top: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(23, 22, 20, 0.03);
+}
+
+.d-sec {
+  font-size: 11.5px;
+  color: var(--dim);
+  letter-spacing: 1.5px;
+  margin: 7px 0 4px;
+}
+
+.d-sec:first-child {
+  margin-top: 0;
+}
+
+.d-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.d-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.d-formula {
+  flex: none;
+  /* 算式带倍率名（1 ×2 自摸 ×2 精钓 ×4 德中德 ×2 庄家胡 +5）会长出几十字，
+     给它一个上限并把换行权还回来：宁可算式折两行，也不许把左边「谁出多少」挤散 */
+  max-width: 62%;
+  white-space: normal;
+  /* 中文默认随处可断，「庄胡」会被拆成两行；keep-all 只允许在空格处折行 */
+  word-break: keep-all;
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-left: 8px;
+  text-align: right;
+}
+
+.d-ev {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.9;
+}
+
+.sheet-tip {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.8;
+  padding: 11px 3px 0;
+}
+
+/* ---------------- 底部结算显示（计算器式） ---------------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 0.5px solid var(--line-2);
+  box-shadow: 0 -6px 20px rgba(23, 22, 20, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dock-display {
+  display: flex;
+  padding: 9px 10px 7px;
+}
+
+.dd-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dd-nick {
+  font-size: 12px;
+  color: var(--sub);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.dd-delta {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: var(--sub);
+}
+
+.dd-total {
+  display: flex;
+  align-items: baseline;
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.dd-cap {
+  margin-right: 3px;
+  color: var(--dim);
+}
+
+/* .pos/.neg 在 app.wxss 里，这里必须显式提权，否则被上面的 color 盖掉 */
+.dd-delta.pos,
+.dd-total.pos {
+  color: var(--win);
+}
+
+.dd-delta.neg,
+.dd-total.neg {
+  color: var(--lose);
+}
+
+.dock-meta {
+  display: flex;
+  align-items: center;
+  padding: 0 13px 5px;
+  height: 19px;
+}
+
+.dm-tag {
+  flex: 1;
+  font-size: 12px;
+  color: #6F6B62;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dm-tag.warn {
+  color: var(--win);
+}
+
+.dm-tag.ended {
+  color: var(--dim);
+}
+
+.dm-link {
+  font-size: 11.5px;
+  color: var(--brass);
+  margin-left: 10px;
+  padding: 3px 0 3px 5px;
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  padding: 4px 14px 8px;
+}
+
+.ab-mini {
+  width: 56px;
+  height: 46px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--fill);
+  font-size: 14px;
+  color: var(--sub);
+  margin-right: 7px;
+  box-sizing: border-box;
+}
+
+.ab-mini.disabled {
+  color: var(--dim);
+  background: rgba(23, 22, 20, 0.03);
+}
+
+.ab-main {
+  flex: 1;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 12px rgba(160, 123, 50, 0.24);
+}
+
+.ab-main.ghost {
+  background: var(--fill);
+  color: var(--text);
+}
+
+.ab-main.disabled {
+  background: rgba(23, 22, 20, 0.05);
+  color: rgba(23, 22, 20, 0.32);
+  box-shadow: none;
+}
+
+/* 明细里的净收付要压过 .d-formula 的灰 */
+.d-formula.pos {
+  color: var(--win);
+}
+
+.d-formula.neg {
+  color: var(--lose);
+}
+
+body{margin:0;background:#0B100F}.frame{width:375px;padding:12px;box-sizing:border-box}</style></head><body><div class="frame">
+<div class="detail" style="margin-top:0">
+  <div class="d-sec">胡牌 · 子（按位置：庄 / 闲）</div>
+  <div class="d-line"><span class="d-main">闲家 张三 进账</span><span class="d-formula num">5</span></div>
+  <div class="d-line"><span class="d-main">闲 李四 出 37</span><span class="d-formula num">1 ×2 自摸 ×2 精钓 ×4 德中德 ×2 庄胡 +5</span></div>
+  <div class="d-line"><span class="d-main">庄 王五 出 2</span><span class="d-formula num">1 ×2</span></div>
+  <div class="d-line"><span class="d-main">闲 赵六 出 1</span><span class="d-formula num">1</span></div>
+  <div class="d-sec">精分 · 子（只算精，相互抵扣）</div>
+  <div class="d-line"><span class="d-main">张三 · 精分 10 · 进 30 · 出 70</span><span class="d-formula num neg">净 -40</span></div>
+  <div class="d-line"><span class="d-main">李四 · 精分 20 · 进 60 · 出 60</span><span class="d-formula num">净 0</span></div>
+  <div class="d-line"><span class="d-main">王五 · 精分 15 · 进 45 · 出 65</span><span class="d-formula num neg">净 -20</span></div>
+  <div class="d-line"><span class="d-main">赵六 · 精分 35 · 进 105 · 出 45</span><span class="d-formula num pos">净 +60</span></div>
+  <div class="d-sec">杠分 · 子</div>
+  <div class="d-line"><span class="d-main">王五 · 明杠 1</span><span class="d-formula num pos">净 +3</span></div>
+</div></div></body></html>

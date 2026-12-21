@@ -1,0 +1,16 @@
+<!-- 邀请码：微信官方小程序码，扫一扫直接进房。src 可能是 data URI、本地临时文件或云存储 fileID -->
+<!-- 文案跟着三态走（有图 / 失败 / 生成中），页面不再各自判断一遍，免得图和提示互相矛盾 -->
+<template name="qrBox">
+  <view class="qr-box">
+    <image wx:if="{{src}}" class="qr-img" src="{{src}}" mode="aspectFit" show-menu-by-longpress binderror="onQrError" />
+    <view wx:elif="{{qrFail}}" class="qr-tip" bindtap="onQrRetry">
+      <text class="qr-tip-t">二维码生成失败</text>
+      <text class="qr-tip-b">点这里重试，或复制房号发给牌友</text>
+    </view>
+    <view wx:else class="qr-tip">
+      <text class="qr-tip-t">正在生成小程序码…</text>
+      <text class="qr-tip-b">生成后微信扫一扫即可进房</text>
+    </view>
+  </view>
+  <view class="dlg-hint">{{qrFail ? '二维码没生成出来，点上方可重试；也可以复制房号发给牌友' : (src ? '微信扫一扫直接进房，或复制房号发给牌友' : '二维码生成中，也可以复制房号发给牌友')}}</view>
+</template>

@@ -1,0 +1,1543 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/* ============================================================
+   全局样式 · iOS 风格深色主题
+   墨绿底 + 黄铜强调；分组列表、大圆角、发丝线、层次排版、按压反馈
+   ============================================================ */
+.frame {
+  /* 背景层次：base → grouped → elevated */
+  --bg: #0B100F;
+  --bg-2: #101716;
+  --grouped: #151D1B;
+  --panel: #121A18;
+  --panel-2: #1A2421;
+  --fill: rgba(235, 229, 215, 0.06);
+  --fill-2: rgba(235, 229, 215, 0.10);
+
+  /* 发丝线 */
+  --line: rgba(235, 229, 215, 0.08);
+  --line-2: rgba(235, 229, 215, 0.14);
+
+  /* 文字层级 */
+  --text: #F2EEE4;
+  --sub: #A7B0AA;
+  --dim: #74807A;
+
+  /* 强调色：黄铜 */
+  --brass: #D4B078;
+  --brass-2: #E8CE9C;
+  --brass-bg: rgba(212, 176, 120, 0.14);
+
+  /* 涨跌（中国习惯：红涨绿跌） */
+  --win: #E5705C;
+  --lose: #59B48D;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+button::after { border: none; }
+
+/* ---------------- 版式 ---------------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px 16px calc(28px + 0px);
+}
+.page-tab {
+  padding-bottom: calc(24px + 0px);
+}
+
+/* iOS 大标题 */
+.h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: var(--text);
+}
+.head-sub {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 5px;
+  letter-spacing: 0;
+}
+.head { margin-bottom: 4px; }
+
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--brass);
+}
+
+.lead {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.section { margin-top: 26px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+/* iOS 分组头：小号大写、字距、次级色 */
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+.section-more {
+  font-size: 12px;
+  color: var(--brass);
+}
+
+/* ---------------- 分组卡片（inset grouped） ---------------- */
+.panel {
+  background: var(--grouped);
+  border-radius: 11px;
+  overflow: hidden;
+}
+/* 描边只在需要时叠加，默认靠背景分层，更接近 iOS */
+.panel.line { border: 0.5px solid var(--line); }
+.panel-pad { padding: 14px 15px; }
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 15px;
+  border-bottom: 0.5px solid var(--line);
+}
+.panel-row:last-child { border-bottom: none; }
+.pr-label { font-size: 14.5px; color: var(--text); }
+.pr-value {
+  font-size: 13.5px;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+}
+.pr-arrow { margin-left: 5px; color: var(--dim); font-size: 15px; }
+.pr-text {
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+
+/* ---------------- 数字 ---------------- */
+.num {
+  font-family: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.pos { color: var(--win); }
+.neg { color: var(--lose); }
+.sub { color: var(--sub); }
+.dim { color: var(--dim); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* ---------------- 选项 chip ---------------- */
+.chip {
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.2;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.chip.on {
+  background: var(--brass-bg);
+  color: var(--brass-2);
+}
+.chip.disabled { opacity: 0.35; }
+.chips { display: flex; flex-wrap: wrap; margin: -3px; }
+.chips .chip { margin: 3px; }
+
+/* ---------------- 空态 ---------------- */
+.empty {
+  padding: 44px 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* ---------------- 状态标签（iOS badge） ---------------- */
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2px 7px;
+  border-radius: 499.5px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.tag.live { color: var(--brass-2); background: var(--brass-bg); }
+.tag.end { color: var(--dim); background: var(--fill); }
+
+/* ---------------- 遮罩与弹窗（iOS 卡片式） ---------------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 30;
+}
+.dialog {
+  position: fixed;
+  left: 22px; right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 31;
+  background: var(--panel-2);
+  border-radius: 15px;
+  padding: 22px 18px 16px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.dlg-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dlg-sub {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+.dlg-code {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 5px;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.dlg-body { font-size: 12.5px; color: var(--sub); line-height: 1.75; margin-top: 9px; }
+.dlg-body.dim { color: var(--dim); font-size: 11.5px; }
+.dlg-hint { text-align: center; font-size: 11px; color: var(--dim); margin-top: 9px; line-height: 1.6; }
+.dlg-actions { display: flex; margin-top: 18px; }
+.dlg-actions.col { flex-direction: column; }
+.dlg-btn {
+  flex: 1;
+  height: 46px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fill);
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dlg-btn:active { transform: scale(0.97); opacity: 0.85; }
+.dlg-actions .dlg-btn + .dlg-btn { margin-left: 8px; }
+.dlg-actions.col .dlg-btn + .dlg-btn { margin-left: 0; margin-top: 8px; }
+.dlg-btn.primary { background: var(--brass); color: #1A1409; }
+.dlg-btn.danger { background: rgba(229, 112, 92, 0.14); color: var(--win); }
+.dlg-btn.ghost { background: transparent; color: var(--dim); }
+.dlg-cancel {
+  margin-top: 12px; text-align: center; font-size: 12.5px;
+  color: var(--dim); padding: 5px 0;
+}
+
+.footnote { font-size: 11px; line-height: 1.75; color: var(--dim); padding: 0 4px; }
+
+/* 房号二维码：首页邀请弹窗与房间页共用，尺寸由页面覆盖 */
+.qr-box {
+  width: 150px;
+  height: 150px;
+  margin: 12px auto 0;
+  padding: 7px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img, .qr-canvas { width: 136px; height: 136px; }
+.qr-loading { font-size: 11px; color: var(--dim); }
+
+/**
+ * 算分单样式 —— 房间页专用。
+ * 结构在 templates/calc-sheet.wxml，逻辑在 utils/calcMixin.js。
+ */
+
+/* ---------------- 单子骨架（iOS 分组卡片） ---------------- */
+.sheet {
+  border-radius: 12px;
+  background: var(--grouped);
+  overflow: hidden;
+}
+
+.sheet-readonly {
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.srow {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.sheet .srow:last-child {
+  border-bottom: none;
+}
+
+.slabel {
+  width: 52px;
+  flex-shrink: 0;
+  padding-left: 11px;
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
+.scells {
+  flex: 1;
+  display: flex;
+  padding-right: 6px;
+}
+
+.scell {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  box-sizing: border-box;
+}
+
+.scell + .scell {
+  border-left: 0.5px solid rgba(232, 223, 203, 0.05);
+}
+
+.scell.tappable:active {
+  background: var(--fill);
+}
+
+/* ---------------- 玩家 ---------------- */
+.pnick {
+  font-size: 11.5px;
+  color: var(--text);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.ptags {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  margin-top: 3.5px;
+}
+
+.ptag {
+  font-size: 8.5px;
+  line-height: 11px;
+  padding: 0 4.5px;
+  border-radius: 499.5px;
+  background: var(--brass);
+  color: #1A1409;
+  font-weight: 600;
+}
+
+.ptag.ghost {
+  background: transparent;
+  color: var(--brass);
+  border: 0.5px solid rgba(198, 164, 105, 0.4);
+}
+
+.ptag.soft {
+  background: transparent;
+  color: var(--dim);
+  border: 0.5px solid var(--line-2);
+  margin-left: 3px;
+}
+
+.scell.is-empty .pempty {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.1;
+}
+
+.scell.is-empty .pempty-t {
+  font-size: 8.5px;
+  color: var(--dim);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------- 数值 ---------------- */
+.sv {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sv.brass {
+  color: var(--brass-2);
+}
+
+.sv.faint {
+  color: #3F4B46;
+}
+
+/* ---------------- 选项 ---------------- */
+.crow {
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.crow .slabel {
+  padding-top: 10px;
+}
+
+.cchips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -2.5px;
+  padding-right: 3.5px;
+}
+
+.cchips .chip {
+  flex: 0 0 calc(33.333% - 5px);
+  width: calc(33.333% - 5px);
+  height: 33px;
+  margin: 2.5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11.5px;
+  padding: 0 2px;
+  line-height: 1.2;
+}
+
+/* ---------------- 胡家 / 点炮 ---------------- */
+.pick {
+  height: 36px;
+  margin: 6px 1.5px;
+  border-radius: 7px;
+  background: var(--fill);
+  transition: background 0.12s ease;
+}
+
+.pick .pick-t {
+  font-size: 11px;
+  color: var(--dim);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pick.on {
+  background: var(--brass-bg);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+.pick.on .pick-t {
+  color: var(--brass-2);
+}
+
+/* ---------------- 明细 ---------------- */
+.detail {
+  margin-top: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--fill);
+}
+
+.d-sec {
+  font-size: 9.5px;
+  color: var(--dim);
+  letter-spacing: 1.5px;
+  margin: 7px 0 4px;
+}
+
+.d-sec:first-child {
+  margin-top: 0;
+}
+
+.d-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.d-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.d-formula {
+  flex: none;
+  font-size: 9.5px;
+  color: var(--dim);
+  margin-left: 8px;
+  text-align: right;
+}
+
+.d-ev {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.9;
+}
+
+.sheet-tip {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.8;
+  padding: 11px 3px 0;
+}
+
+/* ---------------- 底部结算显示（计算器式） ---------------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(16, 23, 22, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 0.5px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  padding-bottom: 0px;
+}
+
+.dock-display {
+  display: flex;
+  padding: 9px 10px 7px;
+}
+
+.dd-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dd-nick {
+  font-size: 9.5px;
+  color: var(--dim);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.dd-delta {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: var(--sub);
+}
+
+.dd-total {
+  font-size: 9.5px;
+  color: var(--dim);
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* .pos/.neg 在 app.wxss 里，这里必须显式提权，否则被上面的 color 盖掉 */
+.dd-delta.pos,
+.dd-total.pos {
+  color: var(--win);
+}
+
+.dd-delta.neg,
+.dd-total.neg {
+  color: var(--lose);
+}
+
+.dock-meta {
+  display: flex;
+  align-items: center;
+  padding: 0 13px 5px;
+  height: 19px;
+}
+
+.dm-tag {
+  flex: 1;
+  font-size: 10px;
+  color: var(--sub);
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dm-tag.warn {
+  color: #B98A7C;
+}
+
+.dm-tag.ended {
+  color: var(--dim);
+}
+
+.dm-sum {
+  font-size: 10px;
+  color: var(--dim);
+  margin-left: 7px;
+}
+
+.dm-link {
+  font-size: 10px;
+  color: var(--brass);
+  margin-left: 10px;
+  padding: 3px 0 3px 5px;
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  padding: 4px 14px 8px;
+}
+
+.ab-mini {
+  width: 56px;
+  height: 46px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--fill);
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-right: 7px;
+  box-sizing: border-box;
+}
+
+.ab-main {
+  flex: 1;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--brass);
+  color: #1A1409;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ab-main.ghost {
+  background: var(--fill);
+  color: var(--text);
+}
+
+.ab-main.disabled {
+  background: #26312C;
+  color: #6C7873;
+}
+
+/* ---------------- 遮罩 / 精杠面板 ---------------- */
+
+.jpanel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  background: var(--panel-2);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  padding: 16px 16px calc(14px + 0px);
+}
+
+.jp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+
+.jp-title {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.jp-sub {
+  font-size: 11px;
+  color: var(--brass);
+}
+
+.jp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 0.5px solid var(--line);
+}
+
+.jp-label {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.jp-steps {
+  display: flex;
+  align-items: center;
+}
+
+.jp-btn {
+  width: 36px;
+  height: 34px;
+  line-height: 32px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.jp-input {
+  width: 55px;
+  height: 34px;
+  margin: 0 6px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--brass-2);
+  border: 0.5px solid var(--line);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  box-sizing: border-box;
+}
+
+.jp-foot {
+  display: flex;
+  margin-top: 12px;
+}
+
+.jp-clear {
+  width: 100px;
+  height: 42px;
+  line-height: 41px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 6px;
+  color: var(--sub);
+  font-size: 13px;
+  margin-right: 8px;
+  box-sizing: border-box;
+}
+
+.jp-done {
+  flex: 1;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--brass);
+  color: #1A1409;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------------- 精分 / 杠分 分页与结算表 ---------------- */
+
+.jp-tabs {
+  display: flex;
+  margin-bottom: 9px;
+}
+
+.jp-tab {
+  flex: 1;
+  height: 30px;
+  line-height: 29px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--dim);
+  border: 0.5px solid var(--line-2);
+  box-sizing: border-box;
+}
+
+.jp-tab:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.jp-tab:last-child {
+  border-radius: 0 5px 5px 0;
+  border-left: none;
+}
+
+.jp-tab.on {
+  background: var(--brass-bg);
+  border-color: var(--brass);
+  color: var(--brass-2);
+}
+
+.jp-board {
+  border: 0.5px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.jp-b {
+  display: flex;
+  align-items: center;
+  padding: 6.5px 9px;
+  border-top: 0.5px solid var(--line);
+}
+
+.jp-b:first-child {
+  border-top: none;
+}
+
+.jp-b.on {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.jp-b-nick {
+  flex: 1;
+  font-size: 12px;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jp-bh {
+  display: flex;
+  align-items: center;
+  padding: 4.5px 9px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.5px;
+}
+
+.jp-bh .jp-b-nick,
+.jp-bh .jp-b-s,
+.jp-bh .jp-b-in,
+.jp-bh .jp-b-out,
+.jp-bh .jp-b-net {
+  font-size: 9px;
+  color: var(--dim);
+}
+
+.jp-b-s {
+  width: 46px;
+  font-size: 11px;
+  color: var(--brass);
+  text-align: right;
+}
+
+.jp-b-in,
+.jp-b-out {
+  width: 41px;
+  font-size: 11px;
+  color: var(--sub);
+  text-align: right;
+}
+
+.jp-b-each {
+  width: 75px;
+  font-size: 11px;
+  color: var(--sub);
+  text-align: right;
+}
+
+.jp-b-net {
+  width: 48px;
+  font-size: 12px;
+  color: var(--dim);
+  text-align: right;
+}
+
+.jp-b-net.pos {
+  color: var(--win);
+}
+
+.jp-b-net.neg {
+  color: var(--lose);
+}
+
+.jp-hint {
+  font-size: 9.5px;
+  color: var(--dim);
+  line-height: 1.7;
+  padding: 7px 2px 4px;
+}
+
+/* 明细里的净收付要压过 .d-formula 的灰 */
+.d-formula.pos {
+  color: var(--win);
+}
+
+.d-formula.neg {
+  color: var(--lose);
+}
+
+/* ============================================================
+   总数据统计表（房间页）
+   四人一行，列宽固定，数字等宽对齐；空值降到极淡，避免整屏花
+   ============================================================ */
+.stp {
+  background: var(--panel);
+  border: 0.5px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stp-head {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.stp-h {
+  width: 36px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 8.5px;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+.stp-h.name {
+  width: auto;
+  flex: 1;
+  text-align: left;
+  padding-left: 15px;
+  letter-spacing: 0.5px;
+}
+
+.stp-h.last {
+  color: var(--sub);
+}
+
+.stp-row {
+  display: flex;
+  align-items: center;
+  height: 37px;
+  padding: 0 9px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.stp-row:last-child {
+  border-bottom: none;
+}
+
+.stp-row.me {
+  background: rgba(212, 176, 120, 0.05);
+}
+
+.stp-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 2px;
+}
+
+.stp-rank {
+  width: 13px;
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--dim);
+}
+
+.stp-rank.top {
+  color: var(--brass);
+}
+
+.stp-nick {
+  font-size: 11.5px;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stp-me {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 0 3.5px;
+  border-radius: 2px;
+  font-size: 7.5px;
+  line-height: 12px;
+  color: var(--brass-2);
+  background: var(--brass-bg);
+}
+
+.stp-v {
+  width: 36px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--sub);
+}
+
+.stp-v.zero {
+  color: rgba(235, 229, 215, 0.16);
+}
+
+.stp-v.last {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stp-v.last.pos {
+  color: var(--win);
+}
+
+.stp-v.last.neg {
+  color: var(--lose);
+}
+
+
+/* 房间页：自定义导航 + 一张算分单 + 底部结算显示 */
+.screen {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: calc(160px + 0px);
+  background: var(--bg);
+}
+
+/* ---------------- 导航（iOS 毛玻璃） ---------------- */
+.nav {
+  background: rgba(11, 16, 15, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-row {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  position: relative;
+}
+
+.nav-back {
+  width: 36px;
+  height: 36px;
+  line-height: 34px;
+  font-size: 24px;
+  color: var(--text);
+  text-align: center;
+}
+
+.nav-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+.nav-title .num {
+  color: var(--text);
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-left: 3px;
+}
+
+.nav-set {
+  margin-left: auto;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brass-2);
+  padding: 6px 11px;
+  border-radius: 499.5px;
+  background: var(--brass-bg);
+  position: relative;
+  z-index: 2;
+}
+
+.nav-hover {
+  opacity: 0.6;
+}
+
+.body {
+  padding: 0 14px;
+}
+
+/* ---------------- 状态行 ---------------- */
+.meta {
+  display: flex;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--dim);
+  padding: 1px 2px 9px;
+}
+
+.meta-dot {
+  margin: 0 5px;
+}
+
+.meta-live {
+  color: var(--brass);
+}
+
+.meta-ended {
+  color: #8C9A94;
+}
+
+/* ---------------- 房规条 ---------------- */
+.rule-line {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 9px;
+  margin-bottom: 10px;
+  border: 0.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.rl-tag {
+  font-size: 9.5px;
+  color: var(--brass);
+  letter-spacing: 1px;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+
+.rl-text {
+  flex: 1;
+  font-size: 10px;
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rl-arrow {
+  color: var(--dim);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.ended-bar {
+  margin-bottom: 9px;
+  padding: 8px 9px;
+  border-radius: 6px;
+  background: rgba(198, 164, 105, 0.08);
+  border: 0.5px solid rgba(198, 164, 105, 0.25);
+  font-size: 10.5px;
+  color: var(--brass-2);
+  line-height: 1.6;
+}
+
+/* ---------------- 逐局记录 ---------------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 17px 0 8px;
+  padding: 0 2px;
+}
+
+.section-note {
+  font-size: 10.5px;
+  color: var(--dim);
+}
+
+
+
+.panel {
+  background: var(--panel);
+  border: 0.5px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rd {
+  padding: 10px 11px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.rd:last-child {
+  border-bottom: none;
+}
+
+.rd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rd-title {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.rd-sub {
+  font-size: 9.5px;
+  color: var(--dim);
+  max-width: 150px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-cells {
+  display: flex;
+  margin-top: 6px;
+}
+
+.rd-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+/* 每列上方的名字：过长省略，避免四个昵称互相挤压 */
+.rd-nick {
+  display: block;
+  padding: 0 3px;
+  margin-bottom: 2.5px;
+  font-size: 9.5px;
+  color: var(--dim);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-val {
+  font-size: 12px;
+}
+
+/* 设置面板 */
+.sheet-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  background: var(--panel-2);
+  border-top: 0.5px solid var(--line-2);
+  border-radius: 12px 12px 0 0;
+  padding: 12px 0 calc(8px + 0px);
+}
+
+.sp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 16px 9px;
+}
+
+.sp-title {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sp-code {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 16px;
+  border-top: 0.5px solid var(--line);
+}
+
+.sp-row:active {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sp-label {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.sp-label.danger {
+  color: var(--win);
+}
+
+.sp-desc {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.sp-gap {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 0.5px solid var(--line);
+}
+
+.sp-cancel {
+  margin: 10px 16px 0;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border-radius: 6px;
+  border: 0.5px solid var(--line-2);
+  color: var(--sub);
+  font-size: 13.5px;
+}
+
+/* 载入 */
+.loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+}
+
+.ld-text {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.head {
+  padding: 16px 2px 20px;
+}
+
+.head .kicker {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.totals {
+  display: flex;
+}
+
+.t-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.t-cell + .t-cell {
+  border-left: 0.5px solid var(--line);
+}
+
+.t-nick {
+  display: block;
+  font-size: 10.5px;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.t-val {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.section-title {
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 1.5px;
+}
+
+
+.mv {
+  padding: 13px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.mv:last-child {
+  border-bottom: none;
+}
+
+.mv.undone {
+  opacity: 0.45;
+}
+
+.mv.is-undo {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.mv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mv-title {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.mv-sub {
+  font-size: 10px;
+  color: var(--dim);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.mv-cells {
+  display: flex;
+  margin-top: 9px;
+}
+
+.mv-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.mv-cell + .mv-cell {
+  border-left: 0.5px solid rgba(232, 223, 203, 0.05);
+}
+
+.mv-nick {
+  display: block;
+  padding: 0 3px;
+  margin-bottom: 3px;
+  font-size: 9.5px;
+  color: var(--dim);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mv-val {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.mv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.mv-op {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.mv-flag {
+  font-size: 9.5px;
+  color: #B98A7C;
+  border: 0.5px solid rgba(222, 111, 92, 0.35);
+  border-radius: 2px;
+  padding: 0 4px;
+}
+
+.mv-more {
+  margin-top: 5px;
+  font-size: 9.5px;
+  line-height: 1.7;
+  color: #5E6A65;
+}
+
+.foot {
+  padding: 24px 0 calc(12px + 0px);
+}
+
+.foot-btn {
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--sub);
+  letter-spacing: 1.5px;
+}
+
+.rec-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.rec-top .kicker {
+  margin-right: 7px;
+  display: inline-block;
+}
+
+  body{margin:0;background:#0B100F;display:flex;gap:20px;align-items:flex-start}
+  .col{width:375px;padding:10px;box-sizing:border-box;background:#0B100F}
+  .cap{font:11px/1.6 -apple-system;color:#7d8b86;margin:6px 0}
+</style></head><body>
+  <div class="col frame">
+    <div class="cap">房间页 · 对局（每列上方有名字）</div>
+    <div class="panel rounds">
+      <div class="rd"><div class="rd-head"><span class="rd-title">第 1 局 · 钟小言 胡</span><span class="rd-sub">平胡 · 点炮</span></div><div class="rd-cells"><div class="rd-cell"><span class="rd-nick">钟小言</span><span class="rd-val num pos">+4</span></div><div class="rd-cell"><span class="rd-nick">玩家7102</span><span class="rd-val num neg">-4</span></div><div class="rd-cell"><span class="rd-nick">空位</span><span class="rd-val num ">0</span></div><div class="rd-cell"><span class="rd-nick">空位</span><span class="rd-val num ">0</span></div></div></div>
+      <div class="rd"><div class="rd-head"><span class="rd-title">第 2 局 · 玩家7102 胡</span><span class="rd-sub">小七对 · 自摸 · 德国</span></div><div class="rd-cells"><div class="rd-cell"><span class="rd-nick">钟小言</span><span class="rd-val num neg">-8</span></div><div class="rd-cell"><span class="rd-nick">玩家7102</span><span class="rd-val num pos">+32</span></div><div class="rd-cell"><span class="rd-nick">空位</span><span class="rd-val num neg">-8</span></div><div class="rd-cell"><span class="rd-nick">空位</span><span class="rd-val num neg">-16</span></div></div></div>
+    </div>
+  </div>
+  <div class="col frame">
+    <div class="cap">流水页 · 同一局</div>
+    <div class="panel">
+      <div class="mv"><div class="mv-head"><span class="mv-title">第 1 局 · 钟小言 胡</span><span class="mv-sub">平胡 · 点炮</span></div>
+    <div class="mv-cells"><div class="mv-cell"><span class="mv-nick">钟小言</span><span class="mv-val num pos">+4</span></div><div class="mv-cell"><span class="mv-nick">玩家7102</span><span class="mv-val num neg">-4</span></div><div class="mv-cell"><span class="mv-nick">空位</span><span class="mv-val num ">0</span></div><div class="mv-cell"><span class="mv-nick">空位</span><span class="mv-val num ">0</span></div></div>
+    <div class="mv-foot"><span class="mv-op">钟小言 记录 · 今天 18:42</span></div>
+    <div class="mv-more">胡牌 · 玩家7102 付 4（1×2×2）</div></div>
+    </div>
+  </div>
+</body></html>

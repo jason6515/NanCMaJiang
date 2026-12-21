@@ -1,0 +1,133 @@
+<!-- 算分单：房间页唯一的记分入口，改动只此一份 -->
+<template name="calcSheet">
+  <view class="srow">
+    <view class="slabel">玩家</view>
+    <view class="scells">
+      <view
+        class="scell pcell {{item.empty ? 'is-empty' : ''}}"
+        wx:for="{{players}}"
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="onPlayerTap"
+      >
+        <block wx:if="{{item.empty}}">
+          <text class="pempty">＋</text>
+          <text class="pempty-t">{{item.emptyTip}}</text>
+        </block>
+        <block wx:else>
+          <text class="pnick">{{item.nick}}</text>
+          <view class="ptags">
+            <text class="ptag" wx:if="{{item.banker}}">庄</text>
+            <text class="ptag ghost" wx:if="{{item.me && !item.banker}}">我</text>
+            <text class="ptag soft" wx:if="{{item.me && item.banker}}">我</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 庄家：紧跟玩家一排，点谁谁做庄 -->
+  <view class="srow">
+    <view class="slabel">庄家</view>
+    <view class="scells">
+      <view
+        class="scell pick {{item.banker ? 'on' : ''}} {{item.empty ? 'is-empty' : ''}}"
+        wx:for="{{players}}"
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="onSetBanker"
+      >
+        <text class="pick-t">{{item.nick}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="srow">
+    <view class="slabel">精分</view>
+    <view class="scells">
+      <view class="scell jcell {{item.empty ? 'is-empty' : ''}}" wx:for="{{players}}" wx:key="index">
+        <input
+          wx:if="{{!item.empty}}"
+          class="jinput num"
+          type="number"
+          value="{{item.jingS}}"
+          placeholder="—"
+          placeholder-style="color:rgba(23,22,20,0.26);font-size:31rpx"
+          data-index="{{index}}"
+          bindfocus="onJingCellFocus"
+          bindinput="onJingCellInput"
+          bindblur="onJingCellBlur"
+        />
+        <text class="sv faint" wx:else>—</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="srow crow">
+    <view class="slabel">胡牌</view>
+    <view class="cchips grid4">
+      <view
+        class="chip {{form.winType === item.key ? 'on' : ''}}"
+        wx:for="{{winTypes}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onWinType"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <block wx:if="{{form.winType !== 'draw'}}">
+    <view class="srow crow">
+      <view class="slabel">牌型</view>
+      <view class="cchips grid5">
+        <view
+          class="chip {{form.pattern === item.key ? 'on' : ''}}"
+          wx:for="{{patterns}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onPattern"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="srow crow">
+      <view class="slabel">叠加</view>
+      <view class="cchips grid3">
+        <view class="chip {{form.jingDiao ? 'on' : ''}} {{jingLocked ? 'disabled' : ''}}" data-key="jingDiao" bindtap="onToggle">精钓</view>
+        <view class="chip {{form.deGuo ? 'on' : ''}}" data-key="deGuo" bindtap="onToggle">德国</view>
+        <view class="chip {{form.deZhongDe ? 'on' : ''}}" data-key="deZhongDe" bindtap="onToggle">德中德</view>
+      </view>
+    </view>
+
+    <view class="srow">
+      <view class="slabel">胡家</view>
+      <view class="scells">
+        <view
+          class="scell pick {{item.winner ? 'on' : ''}}"
+          wx:for="{{players}}"
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="onWinner"
+        >
+          <text class="pick-t">{{item.nick}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="srow" wx:if="{{form.winType === 'ron'}}">
+      <view class="slabel">点炮</view>
+      <view class="scells">
+        <view
+          class="scell pick {{item.discarder ? 'on' : ''}}"
+          wx:for="{{players}}"
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="onDiscarder"
+        >
+          <text class="pick-t">{{item.nick}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</template>
+

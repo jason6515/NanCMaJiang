@@ -1,0 +1,343 @@
+@import "../../styles/calc.wxss";
+@import "../../styles/stats.wxss";
+
+/* 房间页：自定义导航 + 算分单 + 底部结算显示。
+   类名不能叫 .screen —— 那会和 app.wxss 里「锁屏、内滚」的 .screen 撞上，
+   页面被锁成 100vh + overflow:hidden 后就再也滑不动了。 */
+.room-screen {
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 底部固定栏（四家分数 + 撤销 / 记这一局）实测约 380rpx（含 safe-area 前），
+     原来只留 352rpx，最后一行总数据会被压住、而页面高度又刚好卡在 100vh 滚不动。
+     留 420rpx：dock 上方永远有 40rpx 呼吸，内容超一屏时也一定滑得下去。 */
+  padding-bottom: calc(420rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------------- 导航（纯白，不挂毛玻璃） ---------------- */
+.nav {
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.nav-row {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  padding-left: 16rpx;
+  position: relative;
+}
+
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 68rpx;
+  font-size: 52rpx;
+  color: var(--text);
+  text-align: center;
+}
+
+.nav-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 30rpx;
+  color: var(--text);
+  letter-spacing: 1rpx;
+  pointer-events: none;
+}
+
+.nav-title .num {
+  color: var(--text);
+  font-size: 32rpx;
+  letter-spacing: 2rpx;
+  margin-left: 6rpx;
+}
+
+.nav-set {
+  margin-left: auto;
+  text-align: center;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--brass-2);
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: var(--brass-bg);
+  position: relative;
+  z-index: 2;
+}
+
+.nav-hover {
+  opacity: 0.6;
+}
+
+.body {
+  padding: 0 28rpx;
+}
+
+/* ---------------- 状态行 ---------------- */
+.meta {
+  display: flex;
+  align-items: center;
+  font-size: 25rpx;
+  color: var(--sub);
+  padding: 2rpx 4rpx 18rpx;}
+
+.meta-dot {
+  margin: 0 10rpx;
+}
+
+.meta-live {
+  color: var(--brass);
+}
+
+.meta-ended {
+  color: var(--dim);
+}
+
+/* 用本机快照先出画面时，明确告诉用户还在拉最新分数 */
+.meta-sync {
+  margin-left: 10rpx;
+  color: var(--brass);
+}
+
+.ended-bar {
+  margin-bottom: 18rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 12rpx;
+  background: rgba(200, 154, 84, 0.12);
+  border: 1rpx solid rgba(200, 154, 84, 0.28);
+  font-size: 24rpx;
+  color: var(--brass-2);
+  line-height: 1.6;
+}
+
+/* ---------------- 逐局记录 ---------------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 34rpx 0 16rpx;
+  padding: 0 4rpx;
+}
+
+.section-note {
+  font-size: 24rpx;
+  color: var(--dim);
+}
+
+
+
+.panel {
+  background: var(--panel);
+  border: 1rpx solid var(--line);
+  border-radius: 22rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.rd {
+  padding: 22rpx 24rpx 20rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.rd:last-child {
+  border-bottom: none;
+}
+
+.rd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rd-title {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: 600;}
+
+.rd-sub {
+  font-size: 23rpx;
+  color: var(--dim);
+  max-width: 300rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-cells {
+  display: flex;
+  margin-top: 12rpx;
+}
+
+.rd-line {
+  display: flex;
+  align-items: center;
+}
+
+/* 左侧行名：胡牌 / 精分 / 总分，给四个数字留出对齐的起点 */
+.rd-key {
+  width: 88rpx;
+  flex-shrink: 0;
+  font-size: 23rpx;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.rd-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+/* 每列上方的名字：过长省略，避免四个昵称互相挤压 */
+.rd-nick {
+  display: block;
+  padding: 0 4rpx;
+  margin-bottom: 4rpx;
+  font-size: 23rpx;
+  font-weight: 500;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-val {
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+
+.rd-line.strong .rd-val {
+  font-weight: 700;
+  font-size: 28rpx;
+}
+
+/* 设置面板 */
+.sheet-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  background: var(--panel-2);
+  border-top: 1rpx solid var(--line-2);
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 24rpx 0 calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.sp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4rpx 32rpx 18rpx;
+}
+
+.sp-title {
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.sp-code {
+  font-size: 25rpx;
+  color: var(--dim);
+}
+
+.sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92rpx;
+  padding: 0 32rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.sp-row:active {
+  background: rgba(23, 22, 20, 0.035);
+}
+
+.sp-label {
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.sp-label.danger {
+  color: var(--win);
+}
+
+.sp-desc {
+  font-size: 25rpx;
+  color: var(--dim);
+}
+
+/* 房规摘要：房规行已让位给庄家选择，摘要挪到设置面板里 */
+.sp-note {
+  padding: 0 32rpx 20rpx;
+  font-size: 22rpx;
+  color: var(--dim);
+  letter-spacing: 0.5rpx;
+}
+
+.sp-gap {
+  height: 14rpx;
+  background: rgba(23, 22, 20, 0.025);
+  border-top: 1rpx solid var(--line);
+}
+
+.sp-cancel {
+  margin: 20rpx 32rpx 0;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  border: 1rpx solid var(--line-2);
+  color: var(--sub);
+  font-size: 30rpx;
+}
+
+/* 载入 */
+.loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+}
+
+.ld-text {
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  letter-spacing: 3rpx;
+}
+
+/* 进房失败 / 超时：给一条能自己走出去的路，别只剩转圈 */
+.ld-fail {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ld-actions {
+  display: flex;
+  margin-top: 44rpx;
+}
+
+.ld-btn {
+  min-width: 200rpx;
+  height: 84rpx;
+  line-height: 82rpx;
+  margin: 0 10rpx;
+  padding: 0 36rpx;
+  box-sizing: border-box;
+  text-align: center;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  color: #241B0A;
+  background: var(--brass-grad);
+}
+
+.ld-btn.ghost {
+  color: var(--sub);
+  background: var(--fill);
+}

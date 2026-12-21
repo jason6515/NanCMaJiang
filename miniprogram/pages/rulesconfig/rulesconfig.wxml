@@ -1,0 +1,76 @@
+<view class="page">
+
+  <!-- 拉不到房规：给错误态 + 重试，别让整页只剩空标题 -->
+  <view class="load-fail" wx:if="{{loadFail}}">
+    <text class="lf-t">房规没加载出来</text>
+    <text class="lf-b">{{loadErr || '网络不稳，稍后再试'}}</text>
+    <view class="lf-actions">
+      <view class="lf-btn" bindtap="onRetry">重试</view>
+      <view class="lf-btn ghost" bindtap="onBack">返回</view>
+    </view>
+  </view>
+
+  <block wx:else>
+
+  <view class="panel panel-pad summary">
+    <text class="sum-label">{{isDefault ? '新建房间时套用' : '本房间当前房规'}}</text>
+    <text class="sum-text">{{preview}}</text>
+  </view>
+
+  <view class="ended-tip" wx:if="{{ended}}">本房已结束记分，房规仅可查看。</view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">结算开关</text></view>
+    <view class="panel">
+      <view class="sw-row" wx:for="{{switches}}" wx:key="key">
+        <view class="sw-txt">
+          <text class="sw-label">{{item.label}}</text>
+          <text class="sw-note">{{item.note}}</text>
+        </view>
+        <switch
+          color="#D9B97E"
+          checked="{{item.value}}"
+          data-key="{{item.key}}"
+          bindchange="onSwitch"
+          disabled="{{!canEdit}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">精分怎么记</text></view>
+    <view class="panel panel-pad">
+      <view class="lead">精分由各家直接填得分（子），引擎不做任何折算或倍率，填多少就是多少。</view>
+      <view class="lead mt">如果习惯数精：正精按 2 子、副精按 1 子，不区分正副精时每颗精都按 1 子，算好后把总数填进「精分」即可。</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><text class="section-title">倍率与子数</text></view>
+    <view class="panel">
+      <view class="num-row" wx:for="{{numbers}}" wx:key="key">
+        <view class="num-txt">
+          <text class="num-label">{{item.label}}</text>
+          <text class="num-note" wx:if="{{item.note}}">{{item.note}}</text>
+        </view>
+        <view class="stepper {{canEdit ? '' : 'off'}}">
+          <view class="st-btn" data-key="{{item.key}}" data-step="-1" bindtap="onStep">−</view>
+          <text class="st-val num">{{item.value}}</text>
+          <view class="st-btn" data-key="{{item.key}}" data-step="1" bindtap="onStep">+</view>
+        </view>
+      </view>
+    </view>
+    <view class="footnote mt">精钓、德国、德中德的附加子数就是上面「精钓/德国附加」那一项：自摸三家都加，点炮只加在点炮者那一份。</view>
+  </view>
+
+  <view class="actions">
+    <view class="act-reset {{canEdit ? '' : 'disabled'}}" bindtap="onReset">恢复默认</view>
+    <view class="act-save {{canEdit ? '' : 'disabled'}}" bindtap="onSave">保存</view>
+  </view>
+
+  <view class="footnote">房规改完即对后续每一局生效，已记录的局不受影响。</view>
+
+  </block>
+
+</view>

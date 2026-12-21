@@ -1,0 +1,224 @@
+.head { padding: 12rpx 4rpx 40rpx; }
+
+/* 「进行中」标题留在固定区里，卡片列表挂在它下面单独滚 */
+.section-list { padding-bottom: 2rpx; }
+
+/* ---------------- 开一桌（iOS 强调卡片） ---------------- */
+.create {
+  display: flex;
+  align-items: center;
+  padding: 38rpx 32rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, rgba(200, 154, 84, 0.18), rgba(200, 154, 84, 0.04));
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  border: 1rpx solid rgba(200, 154, 84, 0.30);
+  box-shadow: 0 10rpx 28rpx rgba(160, 123, 50, 0.12);
+}
+.create-hover { transform: scale(0.98); opacity: 0.85; }
+
+.create-main { flex: 1; min-width: 0; }
+.create-t {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+.create-s {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--sub);
+}
+.create-btn {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  padding: 0 36rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 999rpx;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(160, 123, 50, 0.24);
+}
+
+/* ---------------- 加入 ---------------- */
+.join { display: flex; align-items: center; }
+.join-input {
+  flex: 1;
+  min-width: 0;
+  height: 96rpx;
+  padding: 0 26rpx;
+  border-radius: 18rpx;
+  background: var(--grouped);
+  color: var(--text);
+  font-size: 40rpx;
+  letter-spacing: 6rpx;
+  border: 1rpx solid var(--line);
+  box-shadow: inset 0 2rpx 6rpx rgba(23, 22, 20, 0.05);
+}
+.join-ph { font-size: 28rpx; letter-spacing: 1rpx; color: var(--dim); }
+.join-btn {
+  width: 128rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin-left: 14rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(160, 123, 50, 0.22);
+}
+.join-scan {
+  width: 118rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin-left: 12rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 29rpx;
+}
+
+/* ---------------- 进行中卡片 ---------------- */
+.pcard {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  transition: background 0.12s ease;
+}
+.pcard:last-child { border-bottom: none; }
+.pcard-hover { background: var(--fill); }
+.room-main { flex: 1; min-width: 0; }
+.room-line { display: flex; align-items: center; }
+.room-name {
+  font-size: 33rpx;
+  font-weight: 600;
+  color: var(--text);
+  max-width: 340rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.room-line .tag {
+ margin-left: 16rpx; }
+.room-meta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: var(--sub);
+  opacity: 0.9;}
+.room-score { font-size: 36rpx; font-weight: 600; margin: 0 14rpx 0 18rpx; }
+.room-arrow { color: var(--dim); font-size: 36rpx; }
+
+/* 空态 */
+.hint-card {
+  background: var(--grouped);
+  border-radius: 22rpx;
+  padding: 56rpx 28rpx;
+  text-align: center;
+}
+.hc-t { display: block; font-size: 30rpx; color: var(--sub); }
+.hc-b { display: block; margin-top: 12rpx; font-size: 26rpx; color: var(--dim); }
+
+/* ---------------- 建房弹窗 ---------------- */
+.field { margin-top: 32rpx; }
+.field-label {
+  display: block;
+  font-size: 25rpx;
+  color: var(--dim);
+  margin-bottom: 14rpx;
+}
+.field-box {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  padding: 0 24rpx;
+  border-radius: 18rpx;
+  background: var(--fill);
+}
+.field-input { flex: 1; min-width: 0; height: 96rpx; font-size: 34rpx; color: var(--text); }
+.field-ph { font-size: 30rpx; color: var(--dim); }
+.field-clear { width: 52rpx; text-align: right; font-size: 29rpx; color: var(--dim); }
+
+/* 邀请弹窗 */
+.invite { padding-bottom: 28rpx; }
+.code-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+.code-num { font-size: 72rpx; font-weight: 600; color: var(--brass-2); letter-spacing: 12rpx; }
+.code-copy {
+  margin-left: 18rpx;
+  font-size: 25rpx;
+  color: var(--brass);
+}
+
+/* 二维码：只放大尺寸，样式基座在 app.wxss */
+.qr-box {
+  width: 380rpx;
+  height: 380rpx;
+  margin-top: 28rpx;
+  padding: 16rpx;
+  border-radius: 20rpx;
+}
+.qr-img { width: 348rpx; height: 348rpx; }
+.dlg-btn.disabled { background: var(--fill); color: var(--dim); }
+
+/* ---------------- 未登录提示卡 ---------------- */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.login-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 22rpx;
+  background: var(--grouped);
+  border: 1rpx solid var(--line);
+}
+
+.login-card-hover {
+  background: var(--panel-2);
+}
+
+.lc-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lc-t {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lc-b {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--dim);
+}
+
+.lc-btn {
+  margin-left: 16rpx;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1A1408;
+  background: var(--brass-grad);
+  flex-shrink: 0;
+}

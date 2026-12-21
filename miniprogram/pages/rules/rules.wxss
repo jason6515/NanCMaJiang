@@ -1,0 +1,145 @@
+.head {
+  padding: 36rpx 4rpx 8rpx;
+}
+
+.head .lead {
+  margin-top: 16rpx;
+}
+
+.formula {
+  font-size: 30rpx;
+  color: var(--brass-2);
+  letter-spacing: 1rpx;
+}
+
+.mt {
+  margin-top: 14rpx;
+}
+
+.tr {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 26rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td-k {
+  width: 170rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.td-n {
+  width: 100rpx;
+  flex-shrink: 0;
+  font-size: 27rpx;
+  color: var(--brass-2);
+}
+
+.td-d {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--dim);
+  text-align: left;
+  padding-left: 16rpx;
+  padding-top: 2rpx;}
+
+.sample-t {
+  font-size: 29rpx;
+  color: var(--text);
+}
+
+.end {
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+/* ---------------- 每个位置的进账 / 支出 ---------------- */
+
+.pos-card {
+  margin-bottom: 18rpx;
+  padding: 20rpx 22rpx 22rpx;
+  background: var(--panel);
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+  box-shadow: inset 0 1rpx 0 rgba(23, 22, 20, 0.03);
+}
+
+.pos-card:last-of-type {
+  margin-bottom: 0;
+}
+
+.pos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.pos-title {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12rpx;
+  font-size: 27rpx;
+  color: var(--text);
+}
+
+.pos-total {
+  font-size: 23rpx;
+  color: var(--brass);
+}
+
+.pos-grid {
+  display: flex;
+  gap: 10rpx;
+}
+
+.pos-cell {
+  flex: 1;
+  padding: 10rpx 0;
+  border-radius: 10rpx;
+  background: rgba(23, 22, 20, 0.035);
+  text-align: center;
+}
+
+.pos-cell.on {
+  background: var(--brass-bg);
+}
+
+.pos-seat {
+  display: block;
+  font-size: 22rpx;
+  color: var(--dim);
+  margin-bottom: 6rpx;
+}
+
+.pos-cell.on .pos-seat {
+  color: var(--brass-2);
+}
+
+.pos-io {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4rpx;
+  font-size: 23rpx;
+}
+
+.p-in {
+  color: var(--win);
+}
+
+.p-out {
+  color: var(--lose);
+}
+
+.p-slash {
+  color: var(--line-2);
+  font-size: 22rpx;
+}

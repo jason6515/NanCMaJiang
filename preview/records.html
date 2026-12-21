@@ -1,0 +1,492 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/* ============================================================
+   全局样式 · iOS 风格深色主题
+   墨绿底 + 黄铜强调；分组列表、大圆角、发丝线、层次排版、按压反馈
+   ============================================================ */
+.frame {
+  /* 背景层次：base → grouped → elevated */
+  --bg: #0B100F;
+  --bg-2: #101716;
+  --grouped: #151D1B;
+  --panel: #121A18;
+  --panel-2: #1A2421;
+  --fill: rgba(235, 229, 215, 0.06);
+  --fill-2: rgba(235, 229, 215, 0.10);
+
+  /* 发丝线 */
+  --line: rgba(235, 229, 215, 0.08);
+  --line-2: rgba(235, 229, 215, 0.14);
+
+  /* 文字层级 */
+  --text: #F2EEE4;
+  --sub: #A7B0AA;
+  --dim: #74807A;
+
+  /* 强调色：黄铜 */
+  --brass: #D4B078;
+  --brass-2: #E8CE9C;
+  --brass-bg: rgba(212, 176, 120, 0.14);
+
+  /* 涨跌（中国习惯：红涨绿跌） */
+  --win: #E5705C;
+  --lose: #59B48D;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+button::after { border: none; }
+
+/* ---------------- 版式 ---------------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px 16px calc(28px + 0px);
+}
+.page-tab {
+  padding-bottom: calc(24px + 0px);
+}
+
+/* iOS 大标题 */
+.h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: var(--text);
+}
+.head-sub {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 5px;
+  letter-spacing: 0;
+}
+.head { margin-bottom: 4px; }
+
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--brass);
+}
+
+.lead {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.section { margin-top: 26px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+/* iOS 分组头：小号大写、字距、次级色 */
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+.section-more {
+  font-size: 12px;
+  color: var(--brass);
+}
+
+/* ---------------- 分组卡片（inset grouped） ---------------- */
+.panel {
+  background: var(--grouped);
+  border-radius: 11px;
+  overflow: hidden;
+}
+/* 描边只在需要时叠加，默认靠背景分层，更接近 iOS */
+.panel.line { border: 0.5px solid var(--line); }
+.panel-pad { padding: 14px 15px; }
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 15px;
+  border-bottom: 0.5px solid var(--line);
+}
+.panel-row:last-child { border-bottom: none; }
+.pr-label { font-size: 14.5px; color: var(--text); }
+.pr-value {
+  font-size: 13.5px;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+}
+.pr-arrow { margin-left: 5px; color: var(--dim); font-size: 15px; }
+.pr-text {
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+
+/* ---------------- 数字 ---------------- */
+.num {
+  font-family: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.pos { color: var(--win); }
+.neg { color: var(--lose); }
+.sub { color: var(--sub); }
+.dim { color: var(--dim); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* ---------------- 选项 chip ---------------- */
+.chip {
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.2;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.chip.on {
+  background: var(--brass-bg);
+  color: var(--brass-2);
+}
+.chip.disabled { opacity: 0.35; }
+.chips { display: flex; flex-wrap: wrap; margin: -3px; }
+.chips .chip { margin: 3px; }
+
+/* ---------------- 空态 ---------------- */
+.empty {
+  padding: 44px 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* ---------------- 状态标签（iOS badge） ---------------- */
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2px 7px;
+  border-radius: 499.5px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.tag.live { color: var(--brass-2); background: var(--brass-bg); }
+.tag.end { color: var(--dim); background: var(--fill); }
+
+/* ---------------- 遮罩与弹窗（iOS 卡片式） ---------------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 30;
+}
+.dialog {
+  position: fixed;
+  left: 22px; right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 31;
+  background: var(--panel-2);
+  border-radius: 15px;
+  padding: 22px 18px 16px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.dlg-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dlg-sub {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+.dlg-code {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 5px;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.dlg-body { font-size: 12.5px; color: var(--sub); line-height: 1.75; margin-top: 9px; }
+.dlg-body.dim { color: var(--dim); font-size: 11.5px; }
+.dlg-hint { text-align: center; font-size: 11px; color: var(--dim); margin-top: 9px; line-height: 1.6; }
+.dlg-actions { display: flex; margin-top: 18px; }
+.dlg-actions.col { flex-direction: column; }
+.dlg-btn {
+  flex: 1;
+  height: 46px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fill);
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dlg-btn:active { transform: scale(0.97); opacity: 0.85; }
+.dlg-actions .dlg-btn + .dlg-btn { margin-left: 8px; }
+.dlg-actions.col .dlg-btn + .dlg-btn { margin-left: 0; margin-top: 8px; }
+.dlg-btn.primary { background: var(--brass); color: #1A1409; }
+.dlg-btn.danger { background: rgba(229, 112, 92, 0.14); color: var(--win); }
+.dlg-btn.ghost { background: transparent; color: var(--dim); }
+.dlg-cancel {
+  margin-top: 12px; text-align: center; font-size: 12.5px;
+  color: var(--dim); padding: 5px 0;
+}
+
+.footnote { font-size: 11px; line-height: 1.75; color: var(--dim); padding: 0 4px; }
+
+/* 房号二维码：首页邀请弹窗与房间页共用，尺寸由页面覆盖 */
+.qr-box {
+  width: 150px;
+  height: 150px;
+  margin: 12px auto 0;
+  padding: 7px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img, .qr-canvas { width: 136px; height: 136px; }
+.qr-loading { font-size: 11px; color: var(--dim); }
+
+.head {
+  padding: 16px 2px 20px;
+}
+
+.head .kicker {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.totals {
+  display: flex;
+}
+
+.t-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.t-cell + .t-cell {
+  border-left: 0.5px solid var(--line);
+}
+
+.t-nick {
+  display: block;
+  font-size: 10.5px;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.t-val {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.section-title {
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 1.5px;
+}
+
+
+.mv {
+  padding: 13px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.mv:last-child {
+  border-bottom: none;
+}
+
+.mv.undone {
+  opacity: 0.45;
+}
+
+.mv.is-undo {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.mv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mv-title {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.mv-sub {
+  font-size: 10px;
+  color: var(--dim);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.mv-cells {
+  display: flex;
+  margin-top: 9px;
+}
+
+.mv-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.mv-cell + .mv-cell {
+  border-left: 0.5px solid rgba(232, 223, 203, 0.05);
+}
+
+.mv-nick {
+  display: block;
+  padding: 0 3px;
+  margin-bottom: 3px;
+  font-size: 9.5px;
+  color: var(--dim);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mv-val {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.mv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.mv-op {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.mv-flag {
+  font-size: 9.5px;
+  color: #B98A7C;
+  border: 0.5px solid rgba(222, 111, 92, 0.35);
+  border-radius: 2px;
+  padding: 0 4px;
+}
+
+.mv-more {
+  margin-top: 5px;
+  font-size: 9.5px;
+  line-height: 1.7;
+  color: #5E6A65;
+}
+
+.foot {
+  padding: 24px 0 calc(12px + 0px);
+}
+
+.foot-btn {
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--sub);
+  letter-spacing: 1.5px;
+}
+
+.rec-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.rec-top .kicker {
+  margin-right: 7px;
+  display: inline-block;
+}
+
+  body{margin:0;background:#0B100F}
+  .frame{width:375px;padding:0 12px 20px;box-sizing:border-box;background:#0B100F}
+</style></head><body><div class="frame">
+  <div class="panel">
+    <div class="mv ">
+    <div class="mv-head"><span class="mv-title">第 3 局 · 钟小言 胡</span><span class="mv-sub">平胡 · 自摸 · 精钓</span></div>
+    <div class="mv-cells"><div class="mv-cell"><span class="mv-nick">钟小言</span><span class="mv-val num pos">+24</span></div><div class="mv-cell"><span class="mv-nick">阿彪</span><span class="mv-val num neg">-8</span></div><div class="mv-cell"><span class="mv-nick">老钱</span><span class="mv-val num neg">-8</span></div><div class="mv-cell"><span class="mv-nick">小赵</span><span class="mv-val num neg">-8</span></div></div>
+    <div class="mv-foot"><span class="mv-op">钟小言 记录 · 今天 18:42</span></div>
+    <div class="mv-more">胡牌 · 阿彪 付 4（1×2×2）</div>
+    <div class="mv-more">精分 · 钟小言 精分 6 → 收 18 / 付 2 / 净 +16</div>
+  </div>
+    <div class="mv ">
+    <div class="mv-head"><span class="mv-title">第 2 局 · 阿彪 胡</span><span class="mv-sub">小七对 · 点炮</span></div>
+    <div class="mv-cells"><div class="mv-cell"><span class="mv-nick">钟小言</span><span class="mv-val num neg">-8</span></div><div class="mv-cell"><span class="mv-nick">阿彪</span><span class="mv-val num pos">+16</span></div><div class="mv-cell"><span class="mv-nick">老钱</span><span class="mv-val num neg">-4</span></div><div class="mv-cell"><span class="mv-nick">小赵</span><span class="mv-val num neg">-4</span></div></div>
+    <div class="mv-foot"><span class="mv-op">钟小言 记录 · 今天 18:42</span></div>
+    <div class="mv-more">胡牌 · 阿彪 付 4（1×2×2）</div>
+    <div class="mv-more">精分 · 钟小言 精分 6 → 收 18 / 付 2 / 净 +16</div>
+  </div>
+    <div class="mv is-undo undone">
+    <div class="mv-head"><span class="mv-title">撤销第 1 局</span><span class="mv-sub">钟小言 操作 · 今天 18:30</span></div>
+    <div class="mv-cells"><div class="mv-cell"><span class="mv-nick">钟小言</span><span class="mv-val num ">0</span></div><div class="mv-cell"><span class="mv-nick">阿彪</span><span class="mv-val num ">0</span></div><div class="mv-cell"><span class="mv-nick">老钱</span><span class="mv-val num ">0</span></div><div class="mv-cell"><span class="mv-nick">小赵</span><span class="mv-val num ">0</span></div></div>
+    <div class="mv-foot"><span class="mv-op">钟小言 记录 · 今天 18:42</span></div>
+    <div class="mv-more">胡牌 · 阿彪 付 4（1×2×2）</div>
+    <div class="mv-more">精分 · 钟小言 精分 6 → 收 18 / 付 2 / 净 +16</div>
+  </div>
+  </div>
+</div></body></html>

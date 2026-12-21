@@ -1,0 +1,210 @@
+.summary {
+  margin-top: 8rpx;
+}
+
+.sum-label {
+  display: block;
+  font-size: 23rpx;
+  color: var(--dim);
+  letter-spacing: 3rpx;
+}
+
+.sum-text {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 27rpx;
+  line-height: 1.8;
+  color: var(--brass-2);
+}
+
+.ended-tip {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 10rpx;
+  background: rgba(200, 154, 84, 0.12);
+  border: 1rpx solid rgba(200, 154, 84, 0.28);
+  font-size: 24rpx;
+  color: var(--brass-2);
+}
+
+.sw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 26rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sw-row:last-child {
+  border-bottom: none;
+}
+
+.sw-txt {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20rpx;
+}
+
+.sw-label {
+  display: block;
+  font-size: 29rpx;
+  color: var(--text);
+}
+
+.sw-note {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--dim);
+}
+
+.num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 26rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.num-row:last-child {
+  border-bottom: none;
+}
+
+.num-txt {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20rpx;
+}
+
+.num-label {
+  display: block;
+  font-size: 29rpx;
+  color: var(--text);
+}
+
+.num-note {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--dim);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper.off {
+  opacity: 0.35;
+}
+
+.st-btn {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border: 1rpx solid var(--line-2);
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  color: var(--text);
+}
+
+.st-val {
+  width: 84rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: var(--brass-2);
+}
+
+.actions {
+  display: flex;
+  margin-top: 48rpx;
+}
+
+.act-reset {
+  width: 220rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border: 1rpx solid var(--line-2);
+  border-radius: 14rpx;
+  font-size: 29rpx;
+  color: var(--sub);
+  margin-right: 16rpx;
+}
+
+.act-reset.disabled {
+  color: rgba(23, 22, 20, 0.28);
+  border-color: var(--line);
+}
+
+.act-save {
+  flex: 1;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 14rpx;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  box-shadow: 0 8rpx 20rpx rgba(160, 123, 50, 0.22);
+}
+
+.act-save.disabled {
+  background: rgba(23, 22, 20, 0.05);
+  color: rgba(23, 22, 20, 0.32);
+}
+
+/* 脚注多是整句说明，左对齐：居中时折行会把最后一个词单独抛到下一行正中 */
+.footnote {
+  margin-top: 28rpx;
+  text-align: left;
+  padding: 0 6rpx;
+}
+
+/* 加载失败态：居中一块，给重试与返回两条路 */
+.load-fail {
+  margin-top: 120rpx;
+  padding: 0 40rpx;
+  text-align: center;
+}
+
+.lf-t {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lf-b {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.lf-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 48rpx;
+}
+
+.lf-btn {
+  min-width: 200rpx;
+  height: 84rpx;
+  line-height: 82rpx;
+  margin: 0 10rpx;
+  border-radius: 18rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #241B0A;
+  background: var(--brass-grad);
+}
+
+.lf-btn.ghost {
+  color: var(--sub);
+  background: var(--fill);
+}

@@ -1,0 +1,31 @@
+<template name="statsPanel">
+  <view class="stp" wx:if="{{stats.has}}">
+    <view class="stp-head">
+      <text class="stp-h rank"></text>
+      <text class="stp-h name" style="width:{{stats.nameW || 140}}rpx">玩家</text>
+      <text class="stp-h">胡</text>
+      <text class="stp-h">自摸</text>
+      <text class="stp-h">点炮</text>
+      <text class="stp-h">精</text>
+      <text class="stp-h avg">场均</text>
+      <text class="stp-h sc g1">胡牌</text>
+      <text class="stp-h sc">精分</text>
+      <text class="stp-h total">总分</text>
+    </view>
+    <view class="stp-row {{row.me ? 'me' : ''}} {{row.empty ? 'is-empty' : ''}} {{row.top ? 'top' : ''}}" wx:for="{{stats.rows}}" wx:for-item="row" wx:key="key">
+      <text class="stp-rank num">{{row.seatNo}}</text>
+      <view class="stp-who" style="width:{{stats.nameW || 140}}rpx">
+        <text class="stp-nick">{{row.nick}}</text>
+        <text class="stp-me" wx:if="{{row.me}}">我</text>
+      </view>
+      <text class="stp-v num {{row.hu ? 'on' : 'zero'}}">{{row.huText}}</text>
+      <text class="stp-v num {{row.selfDraw ? 'on' : 'zero'}}">{{row.selfText}}</text>
+      <text class="stp-v num {{row.deal ? 'on' : 'zero'}}">{{row.dealText}}</text>
+      <text class="stp-v num {{row.jing ? 'on' : 'zero'}}">{{row.jingText}}</text>
+      <text class="stp-v num avg">{{row.avgText}}</text>
+      <text class="stp-v num g1 sc {{row.huScore ? row.huScoreCls : 'zero'}}">{{row.huScoreText}}</text>
+      <text class="stp-v num sc {{row.jingScore ? row.jingScoreCls : 'zero'}}">{{row.jingScoreText}}</text>
+      <text class="stp-v num total {{row.totalCls}}">{{row.totalText}}</text>
+    </view>
+  </view>
+</template>

@@ -1,0 +1,41 @@
+<view class="page">
+
+  <view class="head">
+    <view class="h1">我们只用了这些数据</view>
+    <view class="lead">记分不需要注册，也不要手机号和位置。</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-t">用到的数据</view>
+    <view class="sec-b">昵称：你填写或从微信选择的昵称，显示在牌桌座位上；不填就用本机随机名。头像只存在这台手机，不上传。</view>
+    <view class="sec-b">牌局：房号、座位、每局的牌型与分数，以及记分和撤销的时间与操作人。</view>
+    <view class="sec-b">身份标识 openid：由微信生成，只用来区分牌桌上的四家，不含手机号、微信号或真实姓名。</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-t">不会碰的数据</view>
+    <view class="sec-b">不读通讯录、位置、通话记录；相册只在你点头像时读取你选中的那一张；剪贴板只写入房号，不读取内容。</view>
+    <view class="sec-b">不做用户画像，不投放广告，不接入第三方统计，不向任何人出售或共享。</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-t">存在哪里 · 谁能看</view>
+    <view class="sec-b">云端为主：房间、每局的牌型与分数、你的昵称和微信 openid 都存在微信云开发数据库，与你这个微信号绑定。换手机、重装小程序，用同一个微信登录就会自动同步回来。</view>
+    <view class="sec-b">手机本地：只是离线时的临时副本（最近看过的牌桌与头像），联网后自动与云端对齐；即使清掉也能从云端补回。</view>
+    <view class="sec-b">房号相当于口令，请只发给牌友。只进房、没坐下的人不能改分。</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-t">你的控制权</view>
+    <view class="sec-b">改昵称头像：我的 → 点击资料卡。</view>
+    <view class="sec-b">删房间：历史 → 已结束的房间 → 删除（房主）。这是唯一会真正删除云端数据的操作，删掉后不可恢复。</view>
+    <view class="sec-b">换手机：不需要任何操作，登录即同步。在微信里删掉小程序只清手机上的临时副本，云端数据仍在。</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-t">权限说明</view>
+    <view class="sec-b">摄像头：只在点「扫码」时识别房号二维码，不录制、不上传画面。</view>
+    <view class="sec-b">头像昵称：使用微信提供的选择器与输入框，只拿到你确认后的结果。</view>
+  </view>
+
+</view>

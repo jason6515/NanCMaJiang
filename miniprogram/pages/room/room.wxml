@@ -1,0 +1,237 @@
+<import src="/templates/calc-sheet.wxml" />
+<import src="/templates/stats-panel.wxml" />
+<import src="/templates/qr-box.wxml" />
+
+<view class="room-screen" wx:if="{{loaded}}">
+
+  <!-- 自定义导航：返回 / 房间名 / 设置 -->
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-row" style="height:{{navHeight}}px">
+      <view class="nav-back" bindtap="onExitTap" hover-class="nav-hover">‹</view>
+      <view class="nav-title">{{navTitle}}</view>
+      <view class="nav-set" style="margin-right:{{rightInset}}px" bindtap="onSettingsOpen" hover-class="nav-hover">设置</view>
+    </view>
+  </view>
+
+  <view class="body">
+
+    <!-- 状态行 -->
+    <view class="meta">
+      <text class="num">房号 {{code}}</text>
+      <text class="meta-dot">·</text>
+      <text class="num">第 {{roundNo}} 局</text>
+      <text class="meta-dot">·</text>
+      <text class="{{ended ? 'meta-ended' : 'meta-live'}}">{{ended ? '已结束' : '进行中'}}</text>
+      <text class="meta-dot">·</text>
+      <text>{{permText}}</text>
+      <text class="meta-sync" wx:if="{{syncing}}">· 同步中…</text>
+    </view>
+
+    <view class="ended-bar" wx:if="{{ended}}">
+      <text>本房已结束记分，只能查看 · 分数已归档到历史</text>
+    </view>
+
+    <!-- 算分单：只放输入，结果固定在底部 -->
+    <view class="sheet {{ended || spectator || syncing ? 'sheet-readonly' : ''}}">
+      <template is="calcSheet" data="{{players: players, form: form, winTypes: winTypes, patterns: patterns, jingLocked: jingLocked}}" />
+    </view>
+
+    <!-- 计算明细 -->
+    <view class="detail" wx:if="{{preview.showDetail && preview.ok}}">
+      <view class="d-sec" wx:if="{{form.winType !== 'draw'}}">胡牌 · 子（按位置：庄 / 闲）</view>
+      <view class="d-line" wx:if="{{form.winType === 'draw'}}">
+        <text class="d-main">流局 · 无人胡牌</text>
+        <text class="d-formula num">不结</text>
+      </view>
+      <view class="d-line" wx:if="{{preview.huWin}}">
+        <text class="d-main">{{preview.huWin.text}}</text>
+        <text class="d-formula num">{{preview.huWin.amount}}</text>
+      </view>
+      <view class="d-line" wx:for="{{preview.huItems}}" wx:key="key">
+        <text class="d-main">{{item.text}}</text>
+        <text class="d-formula num">{{item.formula}}</text>
+      </view>
+
+      <block wx:if="{{preview.hasJing}}">
+        <view class="d-sec">精分 · 子（只算精，相互抵扣）</view>
+        <view class="d-line" wx:for="{{preview.jingRows}}" wx:key="key">
+          <text class="d-main">{{item.nick}} · {{item.text}}</text>
+          <text class="d-formula num {{item.netCls}}">净 {{item.netText}}</text>
+        </view>
+      </block>
+
+      <view class="d-sec">逐笔</view>
+      <view class="d-ev num" wx:for="{{preview.events}}" wx:key="key">{{item.text}}</view>
+    </view>
+
+    <view class="sheet-tip" wx:if="{{!ended}}">
+      <block wx:if="{{form.winType === 'draw'}}">流局：没人胡，胡牌这一笔不算；精分照常结，谁手里带几个精就按上面的数照算。</block>
+      <block wx:else>精分直接在「精分」行按座位填，填几家算几家，其余三家各付一份。胡牌与精分分开算，互不乘倍数。</block>
+    </view>
+
+    <!-- 总数据：把已记的局按人汇总 -->
+    <view class="section-head" wx:if="{{stats.has}}">
+      <text class="section-title">总数据</text>
+      <text class="section-note num">共 {{stats.rounds}} 局</text>
+    </view>
+    <template is="statsPanel" data="{{stats: stats}}" />
+
+    <!-- 逐局记录 -->
+    <view class="section-head" wx:if="{{rounds.length}}">
+      <text class="section-title">对局</text>
+      <text class="section-more" bindtap="onRecords">全部流水 ›</text>
+    </view>
+    <view class="panel rounds" wx:if="{{rounds.length}}">
+      <view class="rd" wx:for="{{rounds}}" wx:key="id">
+        <view class="rd-head">
+          <text class="rd-title">{{item.title}}</text>
+          <text class="rd-sub">{{item.sub}}</text>
+        </view>
+        <view class="rd-cells">
+          <text class="rd-key"></text>
+          <view class="rd-cell" wx:for="{{item.items}}" wx:for-item="c" wx:key="key">
+            <text class="rd-nick">{{c.nick}}</text>
+          </view>
+        </view>
+        <view class="rd-line {{row.strong ? 'strong' : ''}}" wx:for="{{item.rows}}" wx:for-item="row" wx:key="key">
+          <text class="rd-key">{{row.label}}</text>
+          <view class="rd-cell" wx:for="{{row.cells}}" wx:for-item="c" wx:key="key">
+            <text class="rd-val num {{c.cls}}">{{c.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 结算显示 + 操作（计算器式，始终可见） -->
+  <view class="dock">
+    <view class="dock-display">
+      <view class="dd-cell" wx:for="{{players}}" wx:key="index">
+        <text class="dd-nick">{{item.nick}}</text>
+        <text class="dd-delta num {{item.deltaCls}}">{{item.deltaText}}</text>
+        <view class="dd-total"><text class="dd-cap">累计</text><text class="num {{item.totalCls}}">{{item.totalText}}</text></view>
+      </view>
+    </view>
+
+    <view class="dock-meta">
+      <text class="dm-tag {{ended ? 'ended' : (preview.ok && !spectator ? '' : 'warn')}}">{{ended ? '共 ' + roundTotal + ' 局 · 记分已关闭' : (spectator ? '不在座位上，只能查看' : (preview.ok ? roundTag : (preview.error || '选择胡牌信息后自动结算')))}}</text>
+      <text class="dm-link" wx:if="{{preview.ok && !spectator}}" bindtap="toggleDetail">{{preview.showDetail ? '收起明细' : '计算明细'}}</text>
+    </view>
+
+    <view class="dock-actions">
+      <block wx:if="{{ended}}">
+        <view class="ab-mini" bindtap="onExitTap">退出</view>
+        <view class="ab-main ghost" bindtap="onRecords">查看流水</view>
+      </block>
+      <block wx:else>
+        <view class="ab-mini {{roundTotal ? '' : 'disabled'}}" bindtap="onUndo">撤销</view>
+        <view class="ab-main {{canCalc && !submitting && !spectator && !syncing ? '' : 'disabled'}}" bindtap="onSubmit">{{syncing ? '同步中…' : '记这一局'}}</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 设置面板 -->
+  <view class="mask" wx:if="{{settingsShow}}" bindtap="onSettingsClose"></view>
+  <view class="sheet-panel" wx:if="{{settingsShow}}" catchtap="noop">
+    <view class="sp-head">
+      <text class="sp-title">{{name || '房间设置'}}</text>
+      <text class="sp-code num">{{code}}</text>
+    </view>
+
+    <view class="sp-row" data-key="invite" bindtap="onSettingsTap" wx:if="{{!ended}}">
+      <text class="sp-label">邀请好友</text>
+      <text class="sp-desc">房号 + 二维码</text>
+    </view>
+    <view class="sp-row" data-key="records" bindtap="onSettingsTap">
+      <text class="sp-label">本房流水</text>
+      <text class="sp-desc">共 {{roundTotal}} 局</text>
+    </view>
+    <view class="sp-row" data-key="config" bindtap="onSettingsTap">
+      <text class="sp-label">房规设置</text>
+      <text class="sp-desc">{{ended ? '已结束，仅查看' : (isOwner ? '可修改' : '仅房主可改')}}</text>
+    </view>
+    <view class="sp-note num">{{rulesSummary}}</view>
+    <view class="sp-row" data-key="permission" bindtap="onSettingsTap" wx:if="{{isOwner && !ended}}">
+      <text class="sp-label">操作权限</text>
+      <text class="sp-desc">{{permText}}</text>
+    </view>
+
+    <view class="sp-gap"></view>
+
+    <view class="sp-row" data-key="end" bindtap="onSettingsTap" wx:if="{{isOwner && !ended}}">
+      <text class="sp-label danger">结束记分</text>
+      <text class="sp-desc">归档到历史</text>
+    </view>
+    <view class="sp-row" data-key="resume" bindtap="onSettingsTap" wx:if="{{isOwner && ended}}">
+      <text class="sp-label">重新开始记分</text>
+      <text class="sp-desc">恢复为进行中</text>
+    </view>
+    <view class="sp-row" data-key="delete" bindtap="onSettingsTap" wx:if="{{isOwner && ended}}">
+      <text class="sp-label danger">删除房间</text>
+      <text class="sp-desc">分数与流水一并清掉</text>
+    </view>
+    <view class="sp-row" data-key="rules" bindtap="onSettingsTap">
+      <text class="sp-label">计分规则</text>
+      <text class="sp-desc">牌型 / 倍率 / 精分</text>
+    </view>
+    <view class="sp-row" data-key="exit" bindtap="onSettingsTap">
+      <text class="sp-label">退出房间</text>
+      <text class="sp-desc">{{ended ? '直接返回' : '可用房号再进'}}</text>
+    </view>
+
+    <view class="sp-cancel" bindtap="onSettingsClose">取消</view>
+  </view>
+
+  <!-- 邀请弹窗 -->
+  <view class="mask" wx:if="{{invite.show}}" bindtap="onInviteClose"></view>
+  <view class="dialog" wx:if="{{invite.show}}" catchtap="noop">
+    <view class="dlg-title">{{name || '邀请好友入座'}}</view>
+    <view class="dlg-sub">房号</view>
+    <view class="dlg-code num">{{code}}</view>
+
+    <template is="qrBox" data="{{src: invite.src, qrFail: invite.qrFail}}" />
+
+    <view class="dlg-actions">
+      <view class="dlg-btn primary" bindtap="onCopyCode">复制房号</view>
+    </view>
+    <view class="dlg-cancel" bindtap="onInviteClose">关闭</view>
+  </view>
+
+  <!-- 退出确认（仅进行中） -->
+  <view class="mask" wx:if="{{exitShow && !ended}}" bindtap="onExitCancel"></view>
+  <view class="dialog" wx:if="{{exitShow && !ended}}" catchtap="noop">
+    <view class="dlg-title">退出房间</view>
+
+    <block wx:if="{{isOwner}}">
+      <view class="dlg-body">当前房间还在进行中（第 {{roundNo}} 局）。</view>
+      <view class="dlg-body dim">仅退出：牌桌保留，用 {{code}} 可随时再进来。</view>
+      <view class="dlg-body dim">结束记分：归档到「历史 · 已结束」，分数保留可查看。</view>
+    </block>
+    <block wx:else>
+      <view class="dlg-body">退出后房间继续，其他牌友仍可记分。</view>
+      <view class="dlg-body dim">用房号 {{code}} 可随时再次进入；结束记分由房主操作。</view>
+    </block>
+
+    <view class="dlg-actions col">
+      <view class="dlg-btn danger" wx:if="{{isOwner}}" bindtap="onEndAndExit">结束记分并退出</view>
+      <view class="dlg-btn" bindtap="onExitOnly">仅退出</view>
+      <view class="dlg-btn ghost" bindtap="onExitCancel">取消</view>
+    </view>
+  </view>
+
+</view>
+
+<view class="loading" wx:elif="{{loadFail}}">
+  <text class="ld-fail">没进到房间</text>
+  <text class="ld-text">{{loadErr || '网络不稳，或者房号已失效'}}</text>
+  <view class="ld-actions">
+    <view class="ld-btn" bindtap="onRetryEnter">重试</view>
+    <view class="ld-btn ghost" bindtap="leavePage">回首页</view>
+  </view>
+</view>
+
+<view class="loading" wx:else>
+  <text class="num">{{code}}</text>
+  <text class="ld-text">正在进入房间</text>
+</view>

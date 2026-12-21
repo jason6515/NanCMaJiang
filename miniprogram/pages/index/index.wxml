@@ -1,0 +1,147 @@
+<import src="/templates/qr-box.wxml" />
+
+<!-- 整屏锁定：标题 / 开一桌 / 加入房间 / 「进行中」标题都固定，只让房间列表自己滚 -->
+<view class="screen screen-tab">
+
+  <view class="tnav" style="padding-top:{{statusBarHeight}}px">
+    <view class="tnav-row" style="height:{{navHeight}}px">
+      <text class="tnav-t">南麻起手雷计分</text>
+    </view>
+  </view>
+
+  <view class="fix">
+
+  <view class="head">
+    <view class="h1">记分台</view>
+  </view>
+
+  <!-- 未登录：不拦着看，只拦建房 / 进房，点一下就能补登录 -->
+  <view class="login-card" wx:if="{{loggedOut}}" bindtap="goMine" hover-class="login-card-hover">
+    <view class="lc-main">
+      <text class="lc-t">微信一键登录</text>
+      <text class="lc-b">牌桌和分数跟着账号走，换手机也能接着记</text>
+    </view>
+    <view class="lc-btn">登录</view>
+  </view>
+
+  <view class="create" bindtap="onCreateTap" hover-class="create-hover">
+    <view class="create-main">
+      <text class="create-t">开一桌</text>
+      <text class="create-s">起个名字，出房号和二维码</text>
+    </view>
+    <view class="create-btn">创建</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">加入房间</text>
+    </view>
+    <view class="join">
+      <input
+        class="join-input num"
+        type="number"
+        maxlength="6"
+        placeholder="6 位房号"
+        placeholder-class="join-ph"
+        value="{{code}}"
+        bindinput="onCodeInput"
+      />
+      <view class="join-btn" bindtap="onJoin">加入</view>
+      <view class="join-scan" bindtap="onScan">扫码</view>
+    </view>
+  </view>
+
+  <view class="section section-list">
+    <view class="section-head">
+      <text class="section-title">进行中</text>
+      <text class="section-more" wx:if="{{playing.length}}" bindtap="goHistory">历史</text>
+    </view>
+  </view>
+
+  </view>
+
+  <!-- 房间列表单独滚：桌数再多也只在这一块里上下滑，头部一动不动 -->
+  <scroll-view class="scroll" scroll-y>
+    <view class="scroll-in">
+
+      <view class="panel" wx:if="{{playing.length}}">
+        <view
+          class="pcard"
+          wx:for="{{playing}}"
+          wx:key="code"
+          data-code="{{item.code}}"
+          bindtap="onRoomTap"
+          hover-class="pcard-hover"
+        >
+          <view class="room-main">
+            <view class="room-line">
+              <text class="room-name">{{item.name || '未命名牌局'}}</text>
+              <text class="tag live">第 {{item.roundNo}} 局</text>
+            </view>
+            <text class="room-meta num">{{item.code}} · {{item.players}} 人 · {{item.time}}</text>
+          </view>
+          <text class="room-score num {{item.myCls}}">{{item.myText}}</text>
+          <text class="room-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="hint-card" wx:else>
+        <block wx:if="{{roomsFail}}">
+          <text class="hc-t">没连上云端</text>
+          <text class="hc-b">检查网络后下拉刷新；已开过的牌桌会从本机补回来</text>
+        </block>
+        <block wx:else>
+          <text class="hc-t">还没有进行中的牌桌</text>
+          <text class="hc-b">开一桌，或让牌友把房号发给你</text>
+        </block>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 建房：第一步 起名 -->
+  <view class="mask" wx:if="{{createShow}}" bindtap="onCloseCreate"></view>
+  <view class="dialog" wx:if="{{createShow && step === 'name'}}" catchtap="noop">
+    <view class="dlg-title">新建房间</view>
+    <view class="dlg-sub">起个名字，牌友一眼认得</view>
+
+    <view class="field">
+      <text class="field-label">房间名称</text>
+      <view class="field-box">
+        <input
+          class="field-input"
+          value="{{roomName}}"
+          maxlength="16"
+          placeholder="例如 周三晚场"
+          placeholder-class="field-ph"
+          bindinput="onNameInput"
+        />
+        <text class="field-clear" wx:if="{{roomName}}" catchtap="onNameClear">✕</text>
+      </view>
+    </view>
+
+    <view class="dlg-actions">
+      <view class="dlg-btn ghost" bindtap="onCloseCreate">取消</view>
+      <view class="dlg-btn primary {{creating ? 'disabled' : ''}}" bindtap="onCreateConfirm">{{creating ? '创建中…' : '创建房间'}}</view>
+    </view>
+  </view>
+
+  <!-- 建房：第二步 房号 + 二维码（只留复制房号与扫码，转发按钮先关闭） -->
+  <view class="dialog invite" wx:if="{{createShow && step === 'invite'}}" catchtap="noop">
+    <view class="dlg-title">{{created.name}}</view>
+    <view class="dlg-sub">房间已建好 · 扫码或复制房号即可入座</view>
+
+    <view class="code-row" bindtap="onCopyCode">
+      <text class="code-num num">{{created.code}}</text>
+      <text class="code-copy">复制</text>
+    </view>
+
+    <template is="qrBox" data="{{src: invite.src, qrFail: invite.qrFail}}" />
+
+    <view class="dlg-actions">
+      <view class="dlg-btn primary" bindtap="onEnterRoom">进入房间</view>
+    </view>
+    <view class="dlg-cancel" bindtap="onCloseCreate">稍后再进（房间留在首页）</view>
+  </view>
+
+</view>

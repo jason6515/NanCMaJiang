@@ -1,0 +1,100 @@
+<view class="screen screen-tab">
+
+  <view class="tnav" style="padding-top:{{statusBarHeight}}px">
+    <view class="tnav-row" style="height:{{navHeight}}px">
+      <text class="tnav-t">南麻起手雷计分</text>
+    </view>
+  </view>
+
+  <!-- 标题与分类固定在上，不随列表上下滑 -->
+  <view class="fix">
+
+    <view class="head">
+      <view class="h1">牌桌记录</view>
+      <view class="head-sub">{{cloud ? '' : '离线中 · 联网后自动同步到云端账号'}}</view>
+    </view>
+
+    <view class="tabs">
+      <view
+        class="tab {{tab === item.key ? 'on' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onTab"
+      >
+        <text class="tab-name">{{item.name}}</text>
+        <text class="tab-count num">{{item.count}}</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 列表自己滚；超过 10 桌就翻页，不做无限加载 -->
+  <scroll-view
+    class="scroll"
+    scroll-y
+    refresher-enabled="{{loaded}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="scroll-in">
+
+      <view class="panel" wx:if="{{rooms.length}}">
+        <view class="room" wx:for="{{rooms}}" wx:key="code">
+          <view class="rm-head" data-code="{{item.code}}" bindtap="onOpen">
+            <view class="rm-title">
+              <text class="rm-name">{{item.name || '未命名牌局'}}</text>
+              <text class="tag {{item.status === 'ended' ? 'end' : 'live'}}">{{item.statusText}}</text>
+            </view>
+            <text class="rm-time">{{item.time}}</text>
+          </view>
+          <view class="rm-body" data-code="{{item.code}}" bindtap="onOpen">
+            <view class="rm-left">
+              <text class="rm-code num">房号 {{item.code}} · 第 {{item.roundNo}} 局 · {{item.players}} 人</text>
+              <text class="rm-leader" wx:if="{{item.leader}}">领先 {{item.leader}} {{item.leaderText}}</text>
+              <text class="rm-leader" wx:else>还没有人领先</text>
+            </view>
+            <view class="rm-right">
+              <text class="rm-my num {{item.myCls}}">{{item.myText}}</text>
+              <text class="rm-my-label">我的分</text>
+            </view>
+          </view>
+          <view class="rm-foot">
+            <text class="rm-detail" data-code="{{item.code}}" bindtap="onOpen">查看流水</text>
+            <view class="rm-actions">
+              <text
+                class="rm-del"
+                wx:if="{{item.status === 'ended' && item.isOwner}}"
+                data-code="{{item.code}}"
+                data-name="{{item.name}}"
+                catchtap="onDelete"
+              >删除</text>
+              <view
+                class="rm-go {{item.status === 'ended' ? 'ghost' : ''}}"
+                data-code="{{item.code}}"
+                bindtap="onEnter"
+              >{{item.status === 'ended' ? '查看房间' : '继续记分'}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:elif="{{loaded}}">
+        <view>{{loadFail ? '没加载出来，下拉刷新再试' : (tab === 'playing' ? '没有进行中的牌桌' : tab === 'ended' ? '还没有结束的牌桌' : '还没有牌桌')}}</view>
+        <view class="empty-btn" bindtap="goHome" wx:if="{{!loadFail}}">去开一桌</view>
+      </view>
+
+      <view class="list-end" wx:if="{{pageCount <= 1 && rooms.length}}">共 {{total}} 桌</view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 翻页条固定在列表下方：10 桌一页装满时，也不用滚到底才找得到翻页 -->
+  <view class="pager {{paging ? 'busy' : ''}}" wx:if="{{pageCount > 1}}">
+    <view class="pg-btn {{page <= 1 ? 'off' : ''}}" bindtap="onPrev">上一页</view>
+    <text class="pg-ind num">{{page}} / {{pageCount}}</text>
+    <view class="pg-btn {{page >= pageCount ? 'off' : ''}}" bindtap="onNext">下一页</view>
+  </view>
+
+</view>
+

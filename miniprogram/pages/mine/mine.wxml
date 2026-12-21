@@ -1,0 +1,127 @@
+<!--
+  整屏锁定：本页内容一屏就放得下，页面本身不上下滚，底部自然留出空白。
+  scroll-view 只是小屏（如 SE）上的兜底，正常尺寸下滚不动。
+-->
+<view class="screen screen-tab">
+
+  <view class="tnav" style="padding-top:{{statusBarHeight}}px">
+    <view class="tnav-row" style="height:{{navHeight}}px">
+      <text class="tnav-t">南麻起手雷计分</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+
+    <view class="scroll-in mine-in">
+
+      <view class="head">
+        <view class="h1">个人中心</view>
+      </view>
+
+      <!-- 未登录：微信一键登录（openid 免密，点头即回） -->
+      <view class="profile login" wx:if="{{loggedOut}}" bindtap="onLogin" hover-class="profile-hover">
+        <view class="pf-avatar pf-avatar-ph">微</view>
+        <view class="pf-main">
+          <text class="pf-nick">{{logging ? '登录中…' : '微信一键登录'}}</text>
+          <text class="pf-sub">登录后牌桌与分数跟着账号走，换手机也在</text>
+        </view>
+        <view class="pf-login-btn">{{logging ? '…' : '登录'}}</view>
+      </view>
+
+      <view class="profile" wx:else bindtap="onEditOpen" hover-class="profile-hover">
+        <image wx:if="{{avatar}}" class="pf-avatar" src="{{avatar}}" mode="aspectFill" />
+        <view wx:else class="pf-avatar pf-avatar-ph">{{initial}}</view>
+        <view class="pf-main">
+          <text class="pf-nick">{{nick}}</text>
+          <text class="pf-sub">{{profileSet ? '微信头像昵称 · 已与账号绑定' : '还没完善资料，点这里用微信头像昵称'}}</text>
+        </view>
+        <text class="pf-arrow">›</text>
+      </view>
+
+      <view class="stats">
+        <view class="st">
+          <text class="st-v num">{{roomCount}}</text>
+          <text class="st-k">牌桌</text>
+        </view>
+        <view class="st">
+          <text class="st-v num">{{playingCount}}</text>
+          <text class="st-k">进行中</text>
+        </view>
+        <view class="st">
+          <text class="st-v num">{{endedCount}}</text>
+          <text class="st-k">已结束</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <text class="section-title">设置</text>
+        </view>
+        <view class="panel">
+          <view class="panel-row" bindtap="onDefaultRules">
+            <text class="pr-label">默认房规</text>
+            <view class="pr-value"><text class="pr-arrow">›</text></view>
+          </view>
+          <view class="panel-row" bindtap="onRules">
+            <text class="pr-label">计分规则</text>
+            <view class="pr-value"><text class="pr-text">胡牌 · 精分</text><text class="pr-arrow">›</text></view>
+          </view>
+          <view class="panel-row" bindtap="onPrivacy">
+            <text class="pr-label">隐私保护</text>
+            <view class="pr-value"><text class="pr-arrow">›</text></view>
+          </view>
+          <view class="panel-row" bindtap="onAbout">
+            <text class="pr-label">关于</text>
+            <view class="pr-value"><text class="pr-text">版本 V1.0.0</text><text class="pr-arrow">›</text></view>
+          </view>
+          <view class="panel-row" wx:if="{{!loggedOut}}" bindtap="onLogout">
+            <text class="pr-label danger">退出登录</text>
+            <view class="pr-value"><text class="pr-arrow">›</text></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 免责声明：只做记录与核算，不涉及任何财物往来 -->
+      <view class="legal-note">
+        本小程序仅作线下牌局的记分工具，不涉及下注、结算或任何财物往来，请理性娱乐
+      </view>
+
+    </view>
+
+  </scroll-view>
+
+  <!-- 编辑资料 -->
+  <view class="mask" wx:if="{{editShow}}" bindtap="onEditClose"></view>
+  <view class="dialog edit" wx:if="{{editShow}}" catchtap="noop">
+    <view class="dlg-title">头像与昵称</view>
+    <view class="dlg-sub">点下方头像可直接用微信头像，昵称可选微信昵称</view>
+
+    <view class="ed-avatar-wrap">
+      <view class="ed-avatar">
+        <image wx:if="{{editAvatar}}" class="ed-avatar-img" src="{{editAvatar}}" mode="aspectFill" />
+        <text wx:else class="ed-avatar-ph">{{initial}}</text>
+        <button class="ed-avatar-hit" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+      </view>
+      <text class="ed-avatar-tip">点击更换头像</text>
+    </view>
+
+    <view class="ed-field">
+      <text class="ed-label">昵称</text>
+      <input
+        class="ed-input"
+        type="nickname"
+        value="{{editNick}}"
+        maxlength="12"
+        placeholder="点击使用微信昵称"
+        placeholder-class="ed-ph"
+        bindinput="onNickInput"
+      />
+    </view>
+
+    <view class="dlg-actions">
+      <view class="dlg-btn ghost" bindtap="onEditClose">取消</view>
+      <view class="dlg-btn primary {{saving ? 'disabled' : ''}}" bindtap="onSaveProfile">{{saving ? '保存中…' : '保存'}}</view>
+    </view>
+  </view>
+
+</view>

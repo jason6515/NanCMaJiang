@@ -1,0 +1,1202 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/**
+ * 全局基座：墨黑 + 暖金。
+ * 层次靠三级明度（底 / 面板 / 浮层）+ 顶部暖光，不靠堆描边。
+ */
+.frame {
+  --bg: #0A0A0B;
+  --bg-2: #0F1011;
+  --grouped: #17181A;
+  --panel: #141517;
+  --panel-2: #1E2023;
+  --fill: rgba(255, 255, 255, 0.06);
+  --fill-2: rgba(255, 255, 255, 0.11);
+
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.14);
+
+  /* 文字三级：正文近白，次要拉到 4.5:1 以上，小字不再发灰 */
+  --text: #F7F4EC;
+  --sub: #C7C3B9;
+  --dim: #9E9A90;
+
+  --brass: #DDBE86;
+  --brass-2: #F8E4BB;
+  --brass-bg: rgba(221, 190, 134, 0.14);
+  --brass-grad: linear-gradient(180deg, #F5DCAF 0%, #D0A76C 100%);
+
+  --win: #FF7B65;
+  --lose: #57C99A;
+
+  --shadow: 0 3px 11px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 15px 45px rgba(0, 0, 0, 0.62);
+
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 46% at 50% -12%, rgba(221, 190, 134, 0.16), rgba(221, 190, 134, 0) 60%),
+    radial-gradient(80% 36% at 88% 104%, rgba(88, 110, 132, 0.12), rgba(88, 110, 132, 0) 64%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+
+button::after { border: none; }
+
+/* ---------------- 版式 ---------------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20px 16px calc(28px + 0px);
+}
+.page-tab {
+  padding-bottom: calc(75px + 0px);
+}
+
+/* ---------------- 自定义导航 ---------------- */
+.tnav {
+  position: relative;
+  z-index: 5;
+}
+.tnav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+.tnav-t {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+.tnav-sub {
+  margin-left: 7px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.h1 {
+  font-size: 33px;
+  font-weight: 700;
+  letter-spacing: -0.75px;
+  line-height: 1.12;
+  color: var(--text);
+}
+.head-sub {
+  font-size: 13.5px;
+  color: var(--sub);
+  margin-top: 6px;
+  letter-spacing: 0;
+}
+.head { margin-bottom: 4px; }
+
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--brass);
+}
+
+.lead {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+.section { margin-top: 26px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding: 0 4px;
+}
+/* 分组头比正文小一档但加粗，颜色取次要白，避免低亮度屏上糊成一片 */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--sub);
+}
+.section-more {
+  font-size: 13px;
+  color: var(--brass);
+}
+
+/* ---------------- 分组卡片 ---------------- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, #1A1B1E 0%, #151617 100%);
+  border: 0.5px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow), inset 0 0.5px 0 rgba(255, 255, 255, 0.055);
+}
+.panel.line { border: 0.5px solid var(--line); }
+.panel-pad { padding: 14px 15px; }
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 15px;
+  border-bottom: 0.5px solid var(--line);
+}
+.panel-row:last-child { border-bottom: none; }
+.pr-label { font-size: 15px; color: var(--text); }
+.pr-value {
+  font-size: 14px;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+}
+.pr-arrow { margin-left: 5px; color: var(--dim); font-size: 16px; }
+.pr-text {
+  max-width: 196px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* ---------------- 数字 ---------------- */
+.num {
+  font-family: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.pos { color: var(--win); }
+.neg { color: var(--lose); }
+.sub { color: var(--sub); }
+.dim { color: var(--dim); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* ---------------- 选项 chip ---------------- */
+.chip {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--sub);
+  font-size: 13.5px;
+  line-height: 1.2;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.chip.on {
+  background: var(--brass-bg);
+  color: var(--brass-2);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(221, 190, 134, 0.55);
+}
+.chip.disabled { opacity: 0.35; }
+.chips { display: flex; flex-wrap: wrap; margin: -3px; }
+.chips .chip { margin: 3px; }
+
+/* ---------------- 空态 ---------------- */
+.empty {
+  padding: 44px 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+/* ---------------- 状态标签 ---------------- */
+.tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2.5px 7px;
+  border-radius: 499.5px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.tag.live { color: var(--brass-2); background: var(--brass-bg); }
+.tag.end { color: var(--sub); background: var(--fill); }
+
+/* ---------------- 遮罩与弹窗 ---------------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 30;
+}
+.dialog {
+  position: fixed;
+  left: 22px; right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 31;
+  background: var(--panel-2);
+  border: 0.5px solid var(--line-2);
+  border-radius: 16px;
+  padding: 23px 18px 16px;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-lg), inset 0 0.5px 0 rgba(255, 255, 255, 0.07);
+}
+.dlg-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dlg-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 5px;
+}
+.dlg-code {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--brass-2);
+  letter-spacing: 5px;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.dlg-body { font-size: 14px; color: var(--sub); line-height: 1.75; margin-top: 9px; }
+.dlg-body.dim { color: var(--dim); font-size: 13px; }
+.dlg-hint { text-align: center; font-size: 12.5px; color: var(--dim); margin-top: 10px; line-height: 1.65; }
+.dlg-actions { display: flex; margin-top: 19px; }
+.dlg-actions.col { flex-direction: column; }
+.dlg-btn {
+  flex: 1;
+  height: 48px;
+  line-height: 47px;
+  text-align: center;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+  background: var(--fill);
+  box-sizing: border-box;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dlg-btn:active { transform: scale(0.97); opacity: 0.85; }
+.dlg-actions .dlg-btn + .dlg-btn { margin-left: 8px; }
+.dlg-actions.col .dlg-btn + .dlg-btn { margin-left: 0; margin-top: 8px; }
+.dlg-btn.primary {
+  background: var(--brass-grad);
+  color: #241B0A;
+  box-shadow: 0 4px 13px rgba(221, 190, 134, 0.26);
+}
+.dlg-btn.danger { background: rgba(255, 123, 101, 0.16); color: var(--win); }
+.dlg-btn.ghost { background: rgba(255, 255, 255, 0.05); color: var(--sub); }
+.dlg-cancel {
+  margin-top: 13px; text-align: center; font-size: 13px;
+  color: var(--dim); padding: 5px 0;
+}
+
+.footnote { font-size: 12px; line-height: 1.8; color: var(--dim); padding: 0 4px; }
+
+/* 房号二维码：首页邀请弹窗与房间页共用，尺寸由页面覆盖 */
+.qr-box {
+  width: 150px;
+  height: 150px;
+  margin: 12px auto 0;
+  padding: 7px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img, .qr-canvas { width: 136px; height: 136px; }
+.qr-loading { font-size: 12px; color: var(--dim); }
+
+/**
+ * 算分单样式：结构见 templates/calc-sheet.wxml，逻辑见 utils/calcMixin.js。
+ */
+
+/* ---------------- 单子骨架（iOS 分组卡片） ---------------- */
+.sheet {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1B1C1F 0%, #161718 100%);
+  overflow: hidden;
+  border: 0.5px solid var(--line);
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.05);
+}
+
+.sheet-readonly {
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.srow {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.sheet .srow:last-child {
+  border-bottom: none;
+}
+
+.slabel {
+  width: 52px;
+  flex-shrink: 0;
+  padding-left: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: 1px;
+}
+
+.scells {
+  flex: 1;
+  display: flex;
+  padding-right: 4px;
+}
+
+.scell {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1px;
+  box-sizing: border-box;
+}
+
+.scell + .scell {
+  border-left: 0.5px solid rgba(255, 255, 255, 0.05);
+}
+
+.scell.tappable:active {
+  background: var(--fill);
+}
+
+/* ---------------- 玩家 ---------------- */
+.pnick {
+  font-size: 13.5px;
+  color: var(--text);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.ptags {
+  height: 15px;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.ptag {
+  font-size: 11px;
+  line-height: 13px;
+  padding: 0 4.5px;
+  border-radius: 499.5px;
+  background: var(--brass);
+  color: #1A1409;
+  font-weight: 600;
+}
+
+.ptag.ghost {
+  background: transparent;
+  color: var(--brass);
+  border: 0.5px solid rgba(221, 190, 134, 0.42);
+}
+
+.ptag.soft {
+  background: transparent;
+  color: var(--dim);
+  border: 0.5px solid var(--line-2);
+  margin-left: 3px;
+}
+
+.scell.is-empty .pempty {
+  font-size: 16px;
+  color: var(--dim);
+  line-height: 1.1;
+}
+
+.scell.is-empty .pempty-t {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------- 数值 ---------------- */
+.sv {
+  font-size: 15.5px;
+  color: var(--text);
+  font-weight: 500;}
+
+.sv.brass {
+  color: var(--brass-2);
+}
+
+.sv.faint {
+  color: rgba(247, 244, 236, 0.24);
+}
+
+/* ---------------- 选项 ---------------- */
+.crow {
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.crow .slabel {
+  padding-top: 10px;
+}
+
+.cchips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -2.5px;
+  padding-right: 3.5px;
+}
+
+.cchips .chip {
+  flex: 0 0 calc(33.333% - 5px);
+  width: calc(33.333% - 5px);
+  height: 36px;
+  margin: 2.5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  padding: 0 2px;
+  line-height: 1.2;
+}
+
+/* ---------------- 胡家 / 点炮 ---------------- */
+.pick {
+  height: 39px;
+  margin: 6px 1.5px;
+  border-radius: 7px;
+  background: var(--fill);
+  transition: background 0.12s ease;
+}
+
+.pick .pick-t {
+  font-size: 12.5px;
+  color: var(--dim);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pick.on {
+  background: var(--brass-bg);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+.pick.on .pick-t {
+  color: var(--brass-2);
+}
+
+/* ---------------- 明细 ---------------- */
+.detail {
+  margin-top: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.05);
+}
+
+.d-sec {
+  font-size: 11.5px;
+  color: var(--dim);
+  letter-spacing: 1.5px;
+  margin: 7px 0 4px;
+}
+
+.d-sec:first-child {
+  margin-top: 0;
+}
+
+.d-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.d-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.d-formula {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-left: 8px;
+  text-align: right;
+}
+
+.d-ev {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.9;
+}
+
+.sheet-tip {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.8;
+  padding: 11px 3px 0;
+}
+
+/* ---------------- 底部结算显示（计算器式） ---------------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(14, 14, 15, 0.93);
+  backdrop-filter: blur(10px);
+  border-top: 0.5px solid var(--line-2);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  padding-bottom: 0px;
+}
+
+.dock-display {
+  display: flex;
+  padding: 9px 10px 7px;
+}
+
+.dd-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dd-nick {
+  font-size: 12px;
+  color: var(--sub);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.dd-delta {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: var(--sub);
+}
+
+.dd-total {
+  display: flex;
+  align-items: baseline;
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.dd-cap {
+  margin-right: 3px;
+  color: var(--dim);
+}
+
+/* .pos/.neg 在 app.wxss 里，这里必须显式提权，否则被上面的 color 盖掉 */
+.dd-delta.pos,
+.dd-total.pos {
+  color: var(--win);
+}
+
+.dd-delta.neg,
+.dd-total.neg {
+  color: var(--lose);
+}
+
+.dock-meta {
+  display: flex;
+  align-items: center;
+  padding: 0 13px 5px;
+  height: 19px;
+}
+
+.dm-tag {
+  flex: 1;
+  font-size: 12px;
+  color: #AFACA2;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dm-tag.warn {
+  color: #E0A08E;
+}
+
+.dm-tag.ended {
+  color: var(--dim);
+}
+
+.dm-link {
+  font-size: 11.5px;
+  color: var(--brass);
+  margin-left: 10px;
+  padding: 3px 0 3px 5px;
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  padding: 4px 14px 8px;
+}
+
+.ab-mini {
+  width: 56px;
+  height: 46px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--fill);
+  font-size: 14px;
+  color: var(--sub);
+  margin-right: 7px;
+  box-sizing: border-box;
+}
+
+.ab-mini.disabled {
+  color: var(--dim);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ab-main {
+  flex: 1;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 14px rgba(221, 190, 134, 0.24);
+}
+
+.ab-main.ghost {
+  background: var(--fill);
+  color: var(--text);
+}
+
+.ab-main.disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(247, 244, 236, 0.32);
+  box-shadow: none;
+}
+
+/* ---------------- 遮罩 / 精杠面板 ---------------- */
+
+.jpanel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  background: var(--panel-2);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  padding: 16px 16px calc(14px + 0px);
+}
+
+.jp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+
+.jp-title {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.jp-sub {
+  font-size: 12.5px;
+  color: var(--brass);
+}
+
+.jp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 0.5px solid var(--line);
+}
+
+.jp-label {
+  font-size: 14.5px;
+  color: var(--sub);
+}
+
+.jp-steps {
+  display: flex;
+  align-items: center;
+}
+
+.jp-btn {
+  width: 36px;
+  height: 34px;
+  line-height: 32px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.jp-input {
+  width: 55px;
+  height: 34px;
+  margin: 0 6px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--brass-2);
+  border: 0.5px solid var(--line);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  box-sizing: border-box;
+}
+
+.jp-foot {
+  display: flex;
+  margin-top: 12px;
+}
+
+.jp-clear {
+  width: 100px;
+  height: 42px;
+  line-height: 41px;
+  text-align: center;
+  border: 0.5px solid var(--line-2);
+  border-radius: 6px;
+  color: var(--sub);
+  font-size: 14.5px;
+  margin-right: 8px;
+  box-sizing: border-box;
+}
+
+.jp-done {
+  flex: 1;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 9px;
+  background: var(--brass-grad);
+  color: #241B0A;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(221, 190, 134, 0.24);
+}
+
+/* ---------------- 精分 / 杠分 分页与结算表 ---------------- */
+
+.jp-tabs {
+  display: flex;
+  margin-bottom: 9px;
+}
+
+.jp-tab {
+  flex: 1;
+  height: 30px;
+  line-height: 29px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--dim);
+  border: 0.5px solid var(--line-2);
+  box-sizing: border-box;
+}
+
+.jp-tab:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.jp-tab:last-child {
+  border-radius: 0 5px 5px 0;
+  border-left: none;
+}
+
+.jp-tab.on {
+  background: var(--brass-bg);
+  border-color: var(--brass);
+  color: var(--brass-2);
+}
+
+.jp-board {
+  border: 0.5px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.jp-b {
+  display: flex;
+  align-items: center;
+  padding: 6.5px 9px;
+  border-top: 0.5px solid var(--line);
+}
+
+.jp-b:first-child {
+  border-top: none;
+}
+
+.jp-b.on {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.jp-b-nick {
+  flex: 1;
+  font-size: 13.5px;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jp-bh {
+  display: flex;
+  align-items: center;
+  padding: 5px 9px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11.5px;
+  color: var(--dim);
+  letter-spacing: 0.5px;
+}
+
+.jp-bh .jp-b-nick,
+.jp-bh .jp-b-s,
+.jp-bh .jp-b-in,
+.jp-bh .jp-b-out,
+.jp-bh .jp-b-net {
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+.jp-b-s {
+  width: 66px;
+  font-size: 11.5px;
+  color: var(--brass);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-b-in,
+.jp-b-out {
+  width: 41px;
+  font-size: 12.5px;
+  color: var(--sub);
+  text-align: right;
+}
+
+.jp-b-net {
+  width: 48px;
+  font-size: 13.5px;
+  color: var(--dim);
+  text-align: right;
+}
+
+.jp-b-net.pos {
+  color: var(--win);
+}
+
+.jp-b-net.neg {
+  color: var(--lose);
+}
+
+.jp-hint {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.7;
+  padding: 7px 2px 4px;
+}
+
+/* 明细里的净收付要压过 .d-formula 的灰 */
+.d-formula.pos {
+  color: var(--win);
+}
+
+.d-formula.neg {
+  color: var(--lose);
+}
+
+.head {
+  padding: 18px 2px 4px;
+}
+
+.head .lead {
+  margin-top: 8px;
+}
+
+.formula {
+  font-size: 15px;
+  color: var(--brass-2);
+  letter-spacing: 0.5px;
+}
+
+.mt {
+  margin-top: 7px;
+}
+
+.tr {
+  display: flex;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td-k {
+  width: 85px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.td-n {
+  width: 50px;
+  flex-shrink: 0;
+  font-size: 13.5px;
+  color: var(--brass-2);
+}
+
+.td-d {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dim);
+  text-align: left;
+  padding-left: 8px;
+  padding-top: 1px;}
+
+.sample-t {
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.end {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ---------------- 每个位置的进账 / 支出 ---------------- */
+
+.pos-card {
+  margin-bottom: 9px;
+  padding: 10px 11px 11px;
+  background: var(--panel);
+  border: 0.5px solid var(--line);
+  border-radius: 8px;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.045);
+}
+
+.pos-card:last-of-type {
+  margin-bottom: 0;
+}
+
+.pos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.pos-title {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.pos-total {
+  font-size: 11.5px;
+  color: var(--brass);
+}
+
+.pos-grid {
+  display: flex;
+  gap: 5px;
+}
+
+.pos-cell {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.pos-cell.on {
+  background: var(--brass-bg);
+}
+
+.pos-seat {
+  display: block;
+  font-size: 11px;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+
+.pos-cell.on .pos-seat {
+  color: var(--brass-2);
+}
+
+.pos-io {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11.5px;
+}
+
+.p-in {
+  color: var(--win);
+}
+
+.p-out {
+  color: var(--lose);
+}
+
+.p-slash {
+  color: var(--line-2);
+  font-size: 11px;
+}
+
+  body{margin:0;background:#0d0f0e;display:flex;gap:24px;align-items:flex-start}</style></head><body><div class="frame" style="width:375px;padding-top:40px">
+<div class="jpanel" style="position:static;border-radius:20px 20px 0 0">
+  <div class="jp-head"><span class="jp-title">精分结算</span><span class="jp-sub">各家相互抵扣</span></div>
+  <div class="jp-tabs"><div class="jp-tab on">精分</div><div class="jp-tab">杠分</div></div>
+  <div class="jp-board">
+    <div class="jp-bh"><span class="jp-b-nick">玩家</span><span class="jp-b-s">精分</span><span class="jp-b-in">进项</span><span class="jp-b-out">支出</span><span class="jp-b-net">净</span></div>
+    <div class="jp-b on"><span class="jp-b-nick">张三</span><span class="jp-b-s num">10</span><span class="jp-b-in num">30</span><span class="jp-b-out num">70</span><span class="jp-b-net num neg">-40</span></div>
+    <div class="jp-b"><span class="jp-b-nick">李四</span><span class="jp-b-s num">20</span><span class="jp-b-in num">60</span><span class="jp-b-out num">60</span><span class="jp-b-net num">0</span></div>
+    <div class="jp-b"><span class="jp-b-nick">王五</span><span class="jp-b-s num">15</span><span class="jp-b-in num">45</span><span class="jp-b-out num">65</span><span class="jp-b-net num neg">-20</span></div>
+    <div class="jp-b"><span class="jp-b-nick">赵六</span><span class="jp-b-s num">35</span><span class="jp-b-in num">105</span><span class="jp-b-out num">45</span><span class="jp-b-net num pos">+60</span></div>
+  </div>
+  <div class="jp-hint">精分 = 其余三家各付给他的子数。进项 = 精分×3，支出 = 另外三家的精分之和，相减就是净收付。</div>
+  <div class="jp-row"><span class="jp-label">精分</span><div class="jp-steps"><div class="jp-btn">−</div><input class="jp-input num" value="10"><div class="jp-btn">＋</div></div></div>
+  <div class="jp-foot"><div class="jp-clear">清零本家</div><div class="jp-done">完成</div></div>
+</div></div><div class="frame" style="width:375px;background:#0B100F;padding:16px 12px">
+  <div class="section-head"><span class="section-title">每个位置的进账 / 支出（平胡底 1 子）</span></div>
+  <div class="pos-card">
+    <div class="pos-head"><span class="pos-title">庄自摸</span><span class="pos-total num">胡家进 12</span></div>
+    <div class="pos-grid">
+      <div class="pos-cell on"><span class="pos-seat">庄</span>
+        <div class="pos-io num"><span class="p-in">+12</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲1</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲2</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲3</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+    </div></div>
+  <div class="pos-card">
+    <div class="pos-head"><span class="pos-title">闲家自摸</span><span class="pos-total num">胡家进 8</span></div>
+    <div class="pos-grid">
+      <div class="pos-cell "><span class="pos-seat">庄</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+      <div class="pos-cell on"><span class="pos-seat">闲1</span>
+        <div class="pos-io num"><span class="p-in">+8</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲2</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−2</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲3</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−2</span></div>
+      </div>
+    </div></div>
+  <div class="pos-card">
+    <div class="pos-head"><span class="pos-title">庄胡 · 闲点炮</span><span class="pos-total num">胡家进 4</span></div>
+    <div class="pos-grid">
+      <div class="pos-cell on"><span class="pos-seat">庄</span>
+        <div class="pos-io num"><span class="p-in">+4</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲1</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲2</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲3</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+    </div></div>
+  <div class="pos-card">
+    <div class="pos-head"><span class="pos-title">闲胡 · 庄点炮</span><span class="pos-total num">胡家进 4</span></div>
+    <div class="pos-grid">
+      <div class="pos-cell "><span class="pos-seat">庄</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−4</span></div>
+      </div>
+      <div class="pos-cell on"><span class="pos-seat">闲1</span>
+        <div class="pos-io num"><span class="p-in">+4</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲2</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲3</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+    </div></div>
+  <div class="pos-card">
+    <div class="pos-head"><span class="pos-title">闲胡 · 闲点炮</span><span class="pos-total num">胡家进 5</span></div>
+    <div class="pos-grid">
+      <div class="pos-cell "><span class="pos-seat">庄</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−2</span></div>
+      </div>
+      <div class="pos-cell on"><span class="pos-seat">闲1</span>
+        <div class="pos-io num"><span class="p-in">+5</span><span class="p-slash">/</span><span class="p-out">—</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲2</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−2</span></div>
+      </div>
+      <div class="pos-cell "><span class="pos-seat">闲3</span>
+        <div class="pos-io num"><span class="p-in">—</span><span class="p-slash">/</span><span class="p-out">−1</span></div>
+      </div>
+    </div></div>
+  <div class="lead mt" style="margin-top:10px">左边是进账（+），右边是支出（−）。</div>
+</div></body></html>

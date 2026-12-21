@@ -1,0 +1,260 @@
+/**
+ * 整页等比缩一档（约 8%）：本页内容原样排下来会顶到 tab 栏，
+ * 底部一点余量都不剩；字号、间距、头像、行高一起收，比例不变。
+ *
+ * 页面已锁成满高不滚（见 mine.wxml 的 .screen），内容比可用高度矮多少，
+ * 底部就留多少白。这里再收一档行距，把底部空白从 ~150rpx 提到 ~280rpx。
+ */
+.head {
+  padding: 10rpx 4rpx 18rpx;
+}
+
+/* 内容区上下留白：顶部与首页 .fix 一致，底部留给小屏内滚时兜底 */
+.mine-in {
+  padding: 40rpx 32rpx 20rpx;
+}
+
+.head .h1 {
+  font-size: 60rpx;
+  letter-spacing: -1rpx;
+}
+
+/* 资料卡（iOS inset grouped） */
+.profile {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 26rpx;
+  border-radius: 22rpx;
+  background: var(--grouped);
+  border: 1rpx solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.profile-hover {
+  background: var(--panel-2);
+}
+
+.pf-avatar {
+  width: 90rpx;
+  height: 90rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--panel-2);
+}
+
+.pf-avatar-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: var(--brass-2);
+  background: var(--brass-bg);
+  box-sizing: border-box;
+}
+
+.pf-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-nick {
+  display: block;
+  font-size: 37rpx;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pf-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+}
+
+.pf-arrow {
+  font-size: 28rpx;
+  color: var(--dim);
+  margin-left: 12rpx;
+}
+
+/* 统计 */
+.stats {
+  display: flex;
+  margin-top: 12rpx;
+  border-radius: 22rpx;
+  background: var(--grouped);
+  overflow: hidden;
+  border: 1rpx solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.st {
+  flex: 1;
+  padding: 17rpx 0;
+  text-align: center;
+}
+
+.st + .st {
+  border-left: 1rpx solid var(--line);
+}
+
+.st-v {
+  display: block;
+  font-size: 37rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.st-k {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--sub);
+  letter-spacing: 2rpx;
+}
+
+/* 设置列表跟着一起收，行高不至于比上面松一档 */
+.section {
+  margin-top: 34rpx;
+}
+
+.section-head {
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 25rpx;
+}
+
+.panel-row {
+  padding: 21rpx 28rpx;
+}
+
+/* 编辑资料 */
+.edit {
+  padding: 40rpx 36rpx 28rpx;
+}
+
+.ed-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32rpx;
+}
+
+.ed-avatar {
+  position: relative;
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--panel-2);
+  border: 4rpx solid var(--brass-bg);
+  box-sizing: border-box;
+}
+
+.ed-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ed-avatar-ph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 136rpx;
+  text-align: center;
+  font-size: 56rpx;
+  color: var(--brass-2);
+}
+
+/* 透明的 chooseAvatar 按钮，盖在圆头像上接管点击 */
+.ed-avatar-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
+
+.ed-avatar-tip {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: var(--brass);
+  letter-spacing: 1rpx;
+}
+
+.ed-field {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  margin-top: 32rpx;
+  padding: 0 24rpx;
+  border-radius: 18rpx;
+  background: var(--fill);
+}
+
+.ed-label {
+  font-size: 26rpx;
+  color: var(--dim);
+  letter-spacing: 2rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.ed-input {
+  flex: 1;
+  min-width: 0;
+  height: 96rpx;
+  font-size: 31rpx;
+  color: var(--text);
+  text-align: right;
+}
+
+.ed-ph {
+  font-size: 27rpx;
+  color: var(--dim);
+}
+
+
+/* 未登录态 / 退出登录 */
+.profile.login .pf-avatar-ph {
+  font-size: 34rpx;
+  letter-spacing: 0;
+}
+
+.pf-login-btn {
+  margin-left: 12rpx;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1A1408;
+  background: var(--brass-grad);
+  flex-shrink: 0;
+}
+
+.pr-label.danger {
+  color: var(--win);
+}
+
+/* 免责声明：弱化处理，常驻但不抢视线 */
+.legal-note {
+  margin: 0rpx 12rpx 0;
+  padding: 0 16rpx;
+  font-size: 22rpx;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--dim);
+}

@@ -1,0 +1,211 @@
+.head {
+  padding: 32rpx 4rpx 40rpx;
+}
+
+.head .kicker {
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.totals {
+  display: flex;
+}
+
+.t-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.t-cell + .t-cell {
+  border-left: 1rpx solid var(--line);
+}
+
+.t-nick {
+  display: block;
+  font-size: 24rpx;
+  color: var(--sub);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.t-val {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding: 0 4rpx;
+}
+
+.section-title {
+  font-size: 24rpx;
+  color: var(--dim);
+  letter-spacing: 3rpx;
+}
+
+
+.mv {
+  padding: 26rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.mv:last-child {
+  border-bottom: none;
+}
+
+.mv.undone {
+  opacity: 0.45;
+}
+
+.mv.is-undo {
+  background: rgba(23, 22, 20, 0.015);
+}
+
+.mv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mv-title {
+  font-size: 29rpx;
+  color: var(--text);
+}
+
+.mv-sub {
+  font-size: 24rpx;
+  color: var(--dim);
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.mv-cells {
+  display: flex;
+  margin-top: 18rpx;
+}
+
+.mv-cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.mv-cell + .mv-cell {
+  border-left: 1rpx solid rgba(23, 22, 20, 0.05);
+}
+
+.mv-nick {
+  display: block;
+  padding: 0 6rpx;
+  margin-bottom: 6rpx;
+  font-size: 24rpx;
+  color: var(--dim);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mv-val {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.mv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.mv-op {
+  font-size: 24rpx;
+  color: var(--dim);
+}
+
+.mv-flag {
+  font-size: 24rpx;
+  color: var(--win);
+  border: 1rpx solid rgba(200, 64, 45, 0.30);
+  border-radius: 4rpx;
+  padding: 0 8rpx;
+}
+
+.mv-more {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.foot {
+  padding: 48rpx 0 calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.foot-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 1rpx solid var(--line-2);
+  border-radius: 14rpx;
+  font-size: 29rpx;
+  color: var(--sub);
+  letter-spacing: 3rpx;
+}
+
+.rec-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.rec-top .kicker {
+  margin-right: 14rpx;
+  /* 覆盖 .head .kicker 的 24rpx 下边距：留着会让 flex 居中时文字整体偏上，和状态标签错位 */
+  margin-bottom: 0;
+  display: inline-block;
+  line-height: 1.5;
+}
+
+/* 流水分批渲染：底部提示还有更多 */
+.more {
+  padding: 26rpx 0 8rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--dim);
+}
+
+/* 加载失败：给一句人话 + 一个能点的重试，别停在「0 条记录」 */
+.empty-t {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-b {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.empty-btn {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 16rpx 46rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: var(--brass-2);
+  background: var(--brass-bg);
+}
